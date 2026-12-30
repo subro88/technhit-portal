@@ -7,7 +7,7 @@ export interface PostMetadata {
   title: string;
   slug: string;
   date: string;
-  category: "linux-server-admin" | "clustering-virtualization" | "local-ai-inference" | "stem-10-plus-2" | "video-companions" | "software-engineering";
+  category: "linux-server-admin" | "clustering-virtualization" | "local-ai-inference" | "stem-10-plus-2" | "video-companions" | "software-engineering" | "engineering/electrical";
   status: "Published" | "Draft";
   summary: string;
   youtubeId?: string;
@@ -65,6 +65,13 @@ export const CATEGORIES = [
     color: "amber",
   },
   {
+    slug: "engineering/electrical",
+    name: "Electrical Engineering",
+    description: "Single-phase AC circuits, phasors, impedance triangles, power factor, admittance, resonance, and network analysis with interactive 3D Inkworks labs.",
+    badge: "Engineering · Electrical",
+    color: "emerald",
+  },
+  {
     slug: "video-companions",
     name: "YouTube Video Companions",
     description: "Code snippets, configuration diffs, and companion documentation for @TechBlogTutorial tutorials.",
@@ -98,6 +105,10 @@ export const CURATED_CATEGORY_IMAGES: Record<string, string[]> = {
   "stem-10-plus-2": [
     "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80",
+  ],
+  "engineering/electrical": [
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
   ],
   "video-companions": [
     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
@@ -146,45 +157,49 @@ export function getAllPosts(): Post[] {
     return getFallbackPosts();
   }
 
-  const categoryDirs = fs.readdirSync(CONTENT_PATH, { withFileTypes: true });
-
-  for (const catDir of categoryDirs) {
-    if (!catDir.isDirectory()) continue;
-    const catPath = path.join(CONTENT_PATH, catDir.name);
-    const files = fs.readdirSync(catPath);
-
-    for (const file of files) {
-      if (!file.endsWith(".mdx") && !file.endsWith(".md")) continue;
-      const fullPath = path.join(catPath, file);
-      const rawContent = fs.readFileSync(fullPath, "utf-8");
-      const { data, content } = matter(rawContent);
-
-      const wordCount = content.replace(/^---[\s\S]*?---/, "").trim().split(/\s+/).length;
-      const readTime = Math.ceil(wordCount / 200);
-      const slug = data.slug || file.replace(/\.mdx?$/, "");
-      const category = (data.category || catDir.name) as PostMetadata["category"];
-      const image = resolvePostImage(data, content, category, slug);
-
-      posts.push({
-        id: file.replace(/\.mdx?$/, ""),
-        slug,
-        title: data.title || "Untitled Article",
-        date: data.date || new Date().toISOString().split("T")[0],
-        category,
-        status: (data.status || "Published") as "Published" | "Draft",
-        summary: data.summary || "",
-        youtubeId: data.youtubeId || "",
-        wordCount,
-        readTime,
-        tags: data.tags || [],
-        image,
-        author: data.author || {
-          name: "TechNHIT Engineering",
-          role: "Systems Architect",
-        },
-        content,
-      });
+  const collectMarkdownFiles = (dir: string, relCategory: string): { filePath: string; fallbackCategory: string; fileName: string }[] => {
+    const out: { filePath: string; fallbackCategory: string; fileName: string }[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        const nextCat = relCategory ? `${relCategory}/${entry.name}` : entry.name;
+        out.push(...collectMarkdownFiles(full, nextCat));
+      } else if (entry.name.endsWith(".mdx") || entry.name.endsWith(".md")) {
+        out.push({ filePath: full, fallbackCategory: relCategory, fileName: entry.name });
+      }
     }
+    return out;
+  };
+
+  for (const item of collectMarkdownFiles(CONTENT_PATH, "")) {
+    const rawContent = fs.readFileSync(item.filePath, "utf-8");
+    const { data, content } = matter(rawContent);
+
+    const wordCount = content.replace(/^---[\s\S]*?---/, "").trim().split(/\s+/).length;
+    const readTime = Math.ceil(wordCount / 200);
+    const slug = data.slug || item.fileName.replace(/\.mdx?$/, "");
+    const category = (data.category || item.fallbackCategory) as PostMetadata["category"];
+    const image = resolvePostImage(data, content, category, slug);
+
+    posts.push({
+      id: item.fileName.replace(/\.mdx?$/, ""),
+      slug,
+      title: data.title || "Untitled Article",
+      date: data.date || new Date().toISOString().split("T")[0],
+      category,
+      status: (data.status || "Published") as "Published" | "Draft",
+      summary: data.summary || "",
+      youtubeId: data.youtubeId || "",
+      wordCount,
+      readTime,
+      tags: data.tags || [],
+      image,
+      author: data.author || {
+        name: "TechNHIT Engineering",
+        role: "Systems Architect",
+      },
+      content,
+    });
   }
 
   if (posts.length === 0) {

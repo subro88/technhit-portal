@@ -74,11 +74,11 @@ export function TuxGearLogo({ size = 48, className = "", showText = true }: TuxG
       {/* Typography Label */}
       {showText && (
         <div className="flex flex-col">
-          <div className="flex items-center gap-1.5 font-display text-2xl tracking-wider text-zinc-100 group-hover:text-amber-400 transition-colors leading-none">
+          <div className="site-logo-text flex items-center gap-1.5 font-display text-2xl tracking-wider text-zinc-100 group-hover:text-amber-400 transition-colors leading-none">
             <span>TECH</span>
-            <span className="text-amber-400 font-bold">NHIT</span>
+            <span className="site-logo-accent text-amber-400 font-bold">NHIT</span>
           </div>
-          <div className="font-mono text-[9px] tracking-[0.25em] text-zinc-400 uppercase mt-0.5 group-hover:text-cyber-cyan transition-colors">
+          <div className="site-logo-sub font-mono text-[9px] tracking-[0.25em] text-zinc-400 uppercase mt-0.5 group-hover:text-cyber-cyan transition-colors">
             &gt;_TECH BLOG TUTORIAL
           </div>
         </div>

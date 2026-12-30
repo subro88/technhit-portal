@@ -1,0 +1,4033 @@
+{
+  "duration": 316.149,
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.46,
+      "text": "Hi friends, welcome to Tech Blog Tutorials, let's be honest for a second, adding DC voltages,"
+    },
+    {
+      "start": 7.06,
+      "end": 10.64,
+      "text": "super easy, 2 volts plus 3 volts, 5 volts done."
+    },
+    {
+      "start": 11.32,
+      "end": 14.9,
+      "text": "But what happens in AC when 2 waves don't peak at the same time?"
+    },
+    {
+      "start": 15.82,
+      "end": 20.48,
+      "text": "You can't just add the numbers, you'll get the wrong answer every single time."
+    },
+    {
+      "start": 21.52,
+      "end": 26.88,
+      "text": "Welcome to Unit 2 of Electrical Circuit and Network Single Phase AC Circuits and Resonance."
+    },
+    {
+      "start": 27.52,
+      "end": 32.68,
+      "text": "It carries 15 marks in your syllabus which makes it the real powerhouse of your third semester."
+    },
+    {
+      "start": 33.16,
+      "end": 36.12,
+      "text": "So take a breath and let's make it click."
+    },
+    {
+      "start": 37.5,
+      "end": 39.64,
+      "text": "First up, the famous j-operator."
+    },
+    {
+      "start": 40.44,
+      "end": 43.86,
+      "text": "Sounds intimidating, right? It's actually just a fancy way of saying,"
+    },
+    {
+      "start": 44.38,
+      "end": 46.74,
+      "text": "turn this arrow 90 degrees counterclockwise."
+    },
+    {
+      "start": 47.66,
+      "end": 52.0,
+      "text": "Watch this, start with the resistor R sitting flat on the horizontal axis,"
+    },
+    {
+      "start": 52.64,
+      "end": 57.8,
+      "text": "multiply it by J, boom, it swings straight up onto the inductive axis,"
+    },
+    {
+      "start": 58.54,
+      "end": 66.0,
+      "text": "multiply by J one more time. It flips to minus 1, that's all j² equals minus 1,"
+    },
+    {
+      "start": 66.4,
+      "end": 73.38,
+      "text": "really means a simple half turn and because of J we can write impedance Z in two ways."
+    },
+    {
+      "start": 74.1,
+      "end": 79.66,
+      "text": "Rectangular form R plus JX which is your best friend when you are adding or subtracting circuits"
+    },
+    {
+      "start": 80.56,
+      "end": 86.48,
+      "text": "and polar form magnitude Z at an angle theta which saves you a ton of headache when you are"
+    },
+    {
+      "start": 86.48,
+      "end": 93.72,
+      "text": "multiplying or dividing. Same exact point, just two different languages. Now let's put components in"
+    },
+    {
+      "start": 93.72,
+      "end": 101.82,
+      "text": "series. In a series RL circuit the inductor pulls the voltage upward so current ends up lagging behind."
+    },
+    {
+      "start": 102.8,
+      "end": 108.88,
+      "text": "We call that a lagging power factor. In a series RC circuit the exact opposite."
+    },
+    {
+      "start": 109.66,
+      "end": 114.08,
+      "text": "The capacitor pushes voltage down so current leads ahead a leading power factor."
+    },
+    {
+      "start": 114.72,
+      "end": 121.66,
+      "text": "And when you put all three R, L, and C in the same loop, that's a tug of war. XL pulls up,"
+    },
+    {
+      "start": 121.8,
+      "end": 126.38,
+      "text": "XC pulls down and whichever one is stronger decides how your circuit behaves."
+    },
+    {
+      "start": 126.88,
+      "end": 132.64,
+      "text": "Divide every voltage arrow by the current I and boom your voltage triangle morphs straight"
+    },
+    {
+      "start": 132.64,
+      "end": 138.38,
+      "text": "into the impedance triangle. And here's my favorite part, the power triangle."
+    },
+    {
+      "start": 139.2,
+      "end": 144.9,
+      "text": "Take that impedance triangle, scale it up and you get the three types of power every electrical"
+    },
+    {
+      "start": 144.9,
+      "end": 152.4,
+      "text": "engineer lives with. At the base in kilowatts is active power P, that's the real useful work."
+    },
+    {
+      "start": 153.08,
+      "end": 159.8,
+      "text": "Standing vertically in kVAR is reactive power, Q energy just bouncing back and forth between"
+    },
+    {
+      "start": 159.8,
+      "end": 167.64,
+      "text": "the inductor and capacitor. And the hypotenuse in kVA is apparent power S. The total load"
+    },
+    {
+      "start": 167.64,
+      "end": 173.44,
+      "text": "your transformer or generator actually has to supply. Think of it like a glass of cold drink"
+    },
+    {
+      "start": 173.44,
+      "end": 179.88,
+      "text": "with foam on top. The drink is your active power. The foam is the reactive power and the whole glass"
+    },
+    {
+      "start": 180.44,
+      "end": 185.96,
+      "text": "that's apparent power. Simple, right? Okay, flip the script for a second. What if we connect"
+    },
+    {
+      "start": 185.96,
+      "end": 194.82,
+      "text": "R L and C in parallel instead of series? Suddenly, impedance Z gets messy to add in fractions."
+    },
+    {
+      "start": 194.82,
+      "end": 202.14,
+      "text": "So engineers do something clever. We flip it upside down. One over Z gives us admittance Y"
+    },
+    {
+      "start": 202.14,
+      "end": 208.22,
+      "text": "measured in Siemens. Its horizontal part is conductance G and its vertical part is"
+    },
+    {
+      "start": 208.22,
+      "end": 214.6,
+      "text": "susceptance B. Because voltage is now the same across every branch, we just add the branch"
+    },
+    {
+      "start": 214.6,
+      "end": 221.4,
+      "text": "currents together and the math stays clean. Now for the grand finale of unit two resonance."
+    },
+    {
+      "start": 222.16,
+      "end": 228.84,
+      "text": "In a series, R L C circuit. Imagine slowly sweeping the frequency knob from low to high."
+    },
+    {
+      "start": 229.32,
+      "end": 236.56,
+      "text": "At one magical spot, the resonant frequency fᵣ inductive reactance XL becomes exactly equal to"
+    },
+    {
+      "start": 236.56,
+      "end": 243.88,
+      "text": "capacitive reactance XC. They cancel each other out completely. All that's left is pure resistance"
+    },
+    {
+      "start": 243.88,
+      "end": 250.02,
+      "text": "R impedance hits its absolute minimum and current shoots up to a massive spike. That's why we call"
+    },
+    {
+      "start": 250.02,
+      "end": 257.58,
+      "text": "it an acceptor circuit. Look closely at the peak. Drop down to 0.707 of that maximum current."
+    },
+    {
+      "start": 258.14,
+      "end": 264.28,
+      "text": "Those two edges are your half-power frequencies, f₁ and f₂. The gap between them is your bandwidth"
+    },
+    {
+      "start": 264.78,
+      "end": 271.44,
+      "text": "and the sharper, taller and narrower that peak is the higher your quality factor or Q factor."
+    },
+    {
+      "start": 272.18,
+      "end": 278.36,
+      "text": "And in a parallel tank circuit, everything flips. At resonance, impedance rockets to a maximum"
+    },
+    {
+      "start": 278.86,
+      "end": 283.9,
+      "text": "and line current drops to a tiny minimum, which is why we call it a rejector circuit."
+    },
+    {
+      "start": 284.82,
+      "end": 289.86,
+      "text": "Notice the one thing both have in common. At resonance, the power factor is always a crisp,"
+    },
+    {
+      "start": 290.54,
+      "end": 297.94,
+      "text": "clean unity, cos φ = 1. Take a moment to appreciate what you just covered, j-operator,"
+    },
+    {
+      "start": 298.9,
+      "end": 302.62,
+      "text": "complex impedance, power triangles, admittance and resonance."
+    },
+    {
+      "start": 303.58,
+      "end": 310.34,
+      "text": "Nail these concepts once and every single chapter from here to 6 semester gets way easier."
+    },
+    {
+      "start": 311.02,
+      "end": 315.94,
+      "text": "Next up, Unit 3, Mesh and Node Analysis. See you there."
+    }
+  ],
+  "words": [
+    {
+      "word": "Hi",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": "friends,",
+      "start": 0.12,
+      "end": 0.4
+    },
+    {
+      "word": "welcome",
+      "start": 0.66,
+      "end": 0.86
+    },
+    {
+      "word": "to",
+      "start": 0.86,
+      "end": 1.06
+    },
+    {
+      "word": "Techblock",
+      "start": 1.06,
+      "end": 1.38
+    },
+    {
+      "word": "Tutorials,",
+      "start": 1.38,
+      "end": 2.26
+    },
+    {
+      "word": "let's",
+      "start": 2.42,
+      "end": 3.44
+    },
+    {
+      "word": "be",
+      "start": 3.44,
+      "end": 3.54
+    },
+    {
+      "word": "honest",
+      "start": 3.54,
+      "end": 3.82
+    },
+    {
+      "word": "for",
+      "start": 3.82,
+      "end": 4.08
+    },
+    {
+      "word": "a",
+      "start": 4.08,
+      "end": 4.22
+    },
+    {
+      "word": "second,",
+      "start": 4.22,
+      "end": 4.62
+    },
+    {
+      "word": "adding",
+      "start": 5.38,
+      "end": 5.6
+    },
+    {
+      "word": "BC",
+      "start": 5.6,
+      "end": 6.04
+    },
+    {
+      "word": "voltages,",
+      "start": 6.04,
+      "end": 6.46
+    },
+    {
+      "word": "super",
+      "start": 7.06,
+      "end": 7.24
+    },
+    {
+      "word": "easy,",
+      "start": 7.24,
+      "end": 7.56
+    },
+    {
+      "word": "2",
+      "start": 7.94,
+      "end": 8.08
+    },
+    {
+      "word": "volts",
+      "start": 8.08,
+      "end": 8.28
+    },
+    {
+      "word": "plus",
+      "start": 8.28,
+      "end": 8.64
+    },
+    {
+      "word": "3",
+      "start": 8.64,
+      "end": 8.98
+    },
+    {
+      "word": "volts,",
+      "start": 8.98,
+      "end": 9.28
+    },
+    {
+      "word": "5",
+      "start": 9.62,
+      "end": 9.72
+    },
+    {
+      "word": "volts",
+      "start": 9.72,
+      "end": 10.04
+    },
+    {
+      "word": "done.",
+      "start": 10.04,
+      "end": 10.64
+    },
+    {
+      "word": "But",
+      "start": 11.32,
+      "end": 11.52
+    },
+    {
+      "word": "what",
+      "start": 11.52,
+      "end": 11.7
+    },
+    {
+      "word": "happens",
+      "start": 11.7,
+      "end": 12.06
+    },
+    {
+      "word": "in",
+      "start": 12.06,
+      "end": 12.36
+    },
+    {
+      "word": "AC",
+      "start": 12.36,
+      "end": 12.62
+    },
+    {
+      "word": "when",
+      "start": 12.62,
+      "end": 12.94
+    },
+    {
+      "word": "2",
+      "start": 12.94,
+      "end": 13.22
+    },
+    {
+      "word": "waves",
+      "start": 13.22,
+      "end": 13.42
+    },
+    {
+      "word": "don't",
+      "start": 13.42,
+      "end": 13.84
+    },
+    {
+      "word": "peak",
+      "start": 13.84,
+      "end": 14.06
+    },
+    {
+      "word": "at",
+      "start": 14.06,
+      "end": 14.28
+    },
+    {
+      "word": "the",
+      "start": 14.28,
+      "end": 14.42
+    },
+    {
+      "word": "same",
+      "start": 14.42,
+      "end": 14.66
+    },
+    {
+      "word": "time?",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "word": "You",
+      "start": 15.82,
+      "end": 16.12
+    },
+    {
+      "word": "can't",
+      "start": 16.12,
+      "end": 16.42
+    },
+    {
+      "word": "just",
+      "start": 16.42,
+      "end": 16.62
+    },
+    {
+      "word": "add",
+      "start": 16.62,
+      "end": 16.96
+    },
+    {
+      "word": "the",
+      "start": 16.96,
+      "end": 17.18
+    },
+    {
+      "word": "numbers,",
+      "start": 17.18,
+      "end": 17.48
+    },
+    {
+      "word": "you'll",
+      "start": 17.8,
+      "end": 18.02
+    },
+    {
+      "word": "get",
+      "start": 18.02,
+      "end": 18.16
+    },
+    {
+      "word": "the",
+      "start": 18.16,
+      "end": 18.66
+    },
+    {
+      "word": "wrong",
+      "start": 18.66,
+      "end": 18.9
+    },
+    {
+      "word": "answer",
+      "start": 18.9,
+      "end": 19.4
+    },
+    {
+      "word": "every",
+      "start": 19.4,
+      "end": 19.86
+    },
+    {
+      "word": "single",
+      "start": 19.86,
+      "end": 20.18
+    },
+    {
+      "word": "time.",
+      "start": 20.18,
+      "end": 20.48
+    },
+    {
+      "word": "Welcome",
+      "start": 21.52,
+      "end": 21.88
+    },
+    {
+      "word": "to",
+      "start": 21.88,
+      "end": 22.1
+    },
+    {
+      "word": "Unit",
+      "start": 22.1,
+      "end": 22.32
+    },
+    {
+      "word": "2",
+      "start": 22.32,
+      "end": 22.62
+    },
+    {
+      "word": "of",
+      "start": 22.62,
+      "end": 22.88
+    },
+    {
+      "word": "Electrical",
+      "start": 22.88,
+      "end": 23.26
+    },
+    {
+      "word": "Circuit",
+      "start": 23.26,
+      "end": 23.62
+    },
+    {
+      "word": "and",
+      "start": 23.62,
+      "end": 24.06
+    },
+    {
+      "word": "Network",
+      "start": 24.06,
+      "end": 24.38
+    },
+    {
+      "word": "Single",
+      "start": 24.38,
+      "end": 24.8
+    },
+    {
+      "word": "Phase",
+      "start": 24.8,
+      "end": 25.08
+    },
+    {
+      "word": "AC",
+      "start": 25.08,
+      "end": 25.7
+    },
+    {
+      "word": "Circuits",
+      "start": 25.7,
+      "end": 26.18
+    },
+    {
+      "word": "and",
+      "start": 26.18,
+      "end": 26.48
+    },
+    {
+      "word": "Resonance.",
+      "start": 26.48,
+      "end": 26.88
+    },
+    {
+      "word": "It",
+      "start": 27.52,
+      "end": 27.8
+    },
+    {
+      "word": "carries",
+      "start": 27.8,
+      "end": 28.08
+    },
+    {
+      "word": "15",
+      "start": 28.08,
+      "end": 28.54
+    },
+    {
+      "word": "marks",
+      "start": 28.54,
+      "end": 28.82
+    },
+    {
+      "word": "in",
+      "start": 28.82,
+      "end": 29.06
+    },
+    {
+      "word": "your",
+      "start": 29.06,
+      "end": 29.18
+    },
+    {
+      "word": "syllabus",
+      "start": 29.18,
+      "end": 29.5
+    },
+    {
+      "word": "which",
+      "start": 29.5,
+      "end": 30.22
+    },
+    {
+      "word": "makes",
+      "start": 30.22,
+      "end": 30.42
+    },
+    {
+      "word": "it",
+      "start": 30.42,
+      "end": 30.64
+    },
+    {
+      "word": "the",
+      "start": 30.64,
+      "end": 30.78
+    },
+    {
+      "word": "real",
+      "start": 30.78,
+      "end": 31.0
+    },
+    {
+      "word": "powerhouse",
+      "start": 31.0,
+      "end": 31.7
+    },
+    {
+      "word": "of",
+      "start": 31.7,
+      "end": 31.92
+    },
+    {
+      "word": "your",
+      "start": 31.92,
+      "end": 32.06
+    },
+    {
+      "word": "third",
+      "start": 32.06,
+      "end": 32.3
+    },
+    {
+      "word": "semester.",
+      "start": 32.3,
+      "end": 32.68
+    },
+    {
+      "word": "So",
+      "start": 33.16,
+      "end": 33.22
+    },
+    {
+      "word": "take",
+      "start": 33.22,
+      "end": 33.44
+    },
+    {
+      "word": "a",
+      "start": 33.44,
+      "end": 33.58
+    },
+    {
+      "word": "breath",
+      "start": 33.58,
+      "end": 33.74
+    },
+    {
+      "word": "and",
+      "start": 33.74,
+      "end": 35.06
+    },
+    {
+      "word": "let's",
+      "start": 35.06,
+      "end": 35.4
+    },
+    {
+      "word": "make",
+      "start": 35.4,
+      "end": 35.56
+    },
+    {
+      "word": "it",
+      "start": 35.56,
+      "end": 35.82
+    },
+    {
+      "word": "click.",
+      "start": 35.82,
+      "end": 36.12
+    },
+    {
+      "word": "First",
+      "start": 37.5,
+      "end": 37.62
+    },
+    {
+      "word": "up,",
+      "start": 37.62,
+      "end": 37.94
+    },
+    {
+      "word": "the",
+      "start": 38.22,
+      "end": 38.28
+    },
+    {
+      "word": "famous",
+      "start": 38.28,
+      "end": 38.66
+    },
+    {
+      "word": "J",
+      "start": 38.66,
+      "end": 39.08
+    },
+    {
+      "word": "operator.",
+      "start": 39.08,
+      "end": 39.64
+    },
+    {
+      "word": "Sounds",
+      "start": 40.44,
+      "end": 41.0
+    },
+    {
+      "word": "intimidating,",
+      "start": 41.0,
+      "end": 41.56
+    },
+    {
+      "word": "right?",
+      "start": 41.78,
+      "end": 41.84
+    },
+    {
+      "word": "It's",
+      "start": 42.0,
+      "end": 42.14
+    },
+    {
+      "word": "actually",
+      "start": 42.14,
+      "end": 42.38
+    },
+    {
+      "word": "just",
+      "start": 42.38,
+      "end": 42.66
+    },
+    {
+      "word": "a",
+      "start": 42.66,
+      "end": 42.86
+    },
+    {
+      "word": "fancy",
+      "start": 42.86,
+      "end": 43.24
+    },
+    {
+      "word": "way",
+      "start": 43.24,
+      "end": 43.46
+    },
+    {
+      "word": "of",
+      "start": 43.46,
+      "end": 43.58
+    },
+    {
+      "word": "saying,",
+      "start": 43.58,
+      "end": 43.86
+    },
+    {
+      "word": "turn",
+      "start": 44.38,
+      "end": 44.52
+    },
+    {
+      "word": "this",
+      "start": 44.52,
+      "end": 44.9
+    },
+    {
+      "word": "arrow",
+      "start": 44.9,
+      "end": 45.24
+    },
+    {
+      "word": "90",
+      "start": 45.24,
+      "end": 45.68
+    },
+    {
+      "word": "degrees",
+      "start": 45.68,
+      "end": 46.0
+    },
+    {
+      "word": "counterclockwise.",
+      "start": 46.0,
+      "end": 46.74
+    },
+    {
+      "word": "Watch",
+      "start": 47.66,
+      "end": 48.22
+    },
+    {
+      "word": "this,",
+      "start": 48.22,
+      "end": 48.52
+    },
+    {
+      "word": "start",
+      "start": 48.72,
+      "end": 48.96
+    },
+    {
+      "word": "with",
+      "start": 48.96,
+      "end": 49.18
+    },
+    {
+      "word": "the",
+      "start": 49.18,
+      "end": 49.28
+    },
+    {
+      "word": "resistor",
+      "start": 49.28,
+      "end": 49.62
+    },
+    {
+      "word": "R",
+      "start": 49.62,
+      "end": 50.02
+    },
+    {
+      "word": "sitting",
+      "start": 50.02,
+      "end": 50.38
+    },
+    {
+      "word": "flat",
+      "start": 50.38,
+      "end": 50.7
+    },
+    {
+      "word": "on",
+      "start": 50.7,
+      "end": 50.98
+    },
+    {
+      "word": "the",
+      "start": 50.98,
+      "end": 51.12
+    },
+    {
+      "word": "horizontal",
+      "start": 51.12,
+      "end": 51.46
+    },
+    {
+      "word": "axis,",
+      "start": 51.46,
+      "end": 52.0
+    },
+    {
+      "word": "multiply",
+      "start": 52.64,
+      "end": 53.1
+    },
+    {
+      "word": "it",
+      "start": 53.1,
+      "end": 53.44
+    },
+    {
+      "word": "by",
+      "start": 53.44,
+      "end": 53.66
+    },
+    {
+      "word": "J,",
+      "start": 53.66,
+      "end": 53.98
+    },
+    {
+      "word": "boom,",
+      "start": 54.58,
+      "end": 54.94
+    },
+    {
+      "word": "it",
+      "start": 55.28,
+      "end": 55.28
+    },
+    {
+      "word": "swings",
+      "start": 55.28,
+      "end": 55.68
+    },
+    {
+      "word": "straight",
+      "start": 55.68,
+      "end": 56.2
+    },
+    {
+      "word": "up",
+      "start": 56.2,
+      "end": 56.42
+    },
+    {
+      "word": "onto",
+      "start": 56.42,
+      "end": 56.78
+    },
+    {
+      "word": "the",
+      "start": 56.78,
+      "end": 56.96
+    },
+    {
+      "word": "inductive",
+      "start": 56.96,
+      "end": 57.4
+    },
+    {
+      "word": "axis,",
+      "start": 57.4,
+      "end": 57.8
+    },
+    {
+      "word": "multiply",
+      "start": 58.54,
+      "end": 59.0
+    },
+    {
+      "word": "by",
+      "start": 59.0,
+      "end": 59.42
+    },
+    {
+      "word": "J",
+      "start": 59.42,
+      "end": 59.7
+    },
+    {
+      "word": "one",
+      "start": 59.7,
+      "end": 59.96
+    },
+    {
+      "word": "more",
+      "start": 59.96,
+      "end": 60.2
+    },
+    {
+      "word": "time.",
+      "start": 60.2,
+      "end": 60.54
+    },
+    {
+      "word": "It",
+      "start": 61.32,
+      "end": 61.56
+    },
+    {
+      "word": "flips",
+      "start": 61.56,
+      "end": 61.78
+    },
+    {
+      "word": "to",
+      "start": 61.78,
+      "end": 62.08
+    },
+    {
+      "word": "minus",
+      "start": 62.08,
+      "end": 62.38
+    },
+    {
+      "word": "1,",
+      "start": 62.38,
+      "end": 62.7
+    },
+    {
+      "word": "that's",
+      "start": 63.42,
+      "end": 63.88
+    },
+    {
+      "word": "all",
+      "start": 63.88,
+      "end": 64.08
+    },
+    {
+      "word": "J",
+      "start": 64.08,
+      "end": 64.3
+    },
+    {
+      "word": "squared",
+      "start": 64.3,
+      "end": 64.62
+    },
+    {
+      "word": "equals",
+      "start": 64.62,
+      "end": 65.06
+    },
+    {
+      "word": "minus",
+      "start": 65.06,
+      "end": 65.58
+    },
+    {
+      "word": "1,",
+      "start": 65.58,
+      "end": 66.0
+    },
+    {
+      "word": "really",
+      "start": 66.4,
+      "end": 66.66
+    },
+    {
+      "word": "means",
+      "start": 66.66,
+      "end": 67.02
+    },
+    {
+      "word": "a",
+      "start": 67.02,
+      "end": 67.36
+    },
+    {
+      "word": "simple",
+      "start": 67.36,
+      "end": 67.7
+    },
+    {
+      "word": "half",
+      "start": 67.7,
+      "end": 67.98
+    },
+    {
+      "word": "turn",
+      "start": 67.98,
+      "end": 68.26
+    },
+    {
+      "word": "and",
+      "start": 68.26,
+      "end": 69.46
+    },
+    {
+      "word": "because",
+      "start": 69.46,
+      "end": 69.72
+    },
+    {
+      "word": "of",
+      "start": 69.72,
+      "end": 70.04
+    },
+    {
+      "word": "J",
+      "start": 70.04,
+      "end": 70.28
+    },
+    {
+      "word": "we",
+      "start": 70.28,
+      "end": 70.64
+    },
+    {
+      "word": "can",
+      "start": 70.64,
+      "end": 70.82
+    },
+    {
+      "word": "write",
+      "start": 70.82,
+      "end": 71.1
+    },
+    {
+      "word": "impedance",
+      "start": 71.1,
+      "end": 71.68
+    },
+    {
+      "word": "Z",
+      "start": 71.68,
+      "end": 72.3
+    },
+    {
+      "word": "in",
+      "start": 72.3,
+      "end": 72.76
+    },
+    {
+      "word": "two",
+      "start": 72.76,
+      "end": 73.02
+    },
+    {
+      "word": "ways.",
+      "start": 73.02,
+      "end": 73.38
+    },
+    {
+      "word": "Rectangular",
+      "start": 74.1,
+      "end": 74.58
+    },
+    {
+      "word": "form",
+      "start": 74.58,
+      "end": 74.86
+    },
+    {
+      "word": "R",
+      "start": 74.86,
+      "end": 75.26
+    },
+    {
+      "word": "plus",
+      "start": 75.26,
+      "end": 75.56
+    },
+    {
+      "word": "JX",
+      "start": 75.56,
+      "end": 76.3
+    },
+    {
+      "word": "which",
+      "start": 76.3,
+      "end": 76.64
+    },
+    {
+      "word": "is",
+      "start": 76.64,
+      "end": 76.78
+    },
+    {
+      "word": "your",
+      "start": 76.78,
+      "end": 76.96
+    },
+    {
+      "word": "best",
+      "start": 76.96,
+      "end": 77.26
+    },
+    {
+      "word": "friend",
+      "start": 77.26,
+      "end": 77.54
+    },
+    {
+      "word": "when",
+      "start": 77.54,
+      "end": 77.76
+    },
+    {
+      "word": "you",
+      "start": 77.76,
+      "end": 77.92
+    },
+    {
+      "word": "are",
+      "start": 77.92,
+      "end": 78.0
+    },
+    {
+      "word": "adding",
+      "start": 78.0,
+      "end": 78.28
+    },
+    {
+      "word": "or",
+      "start": 78.28,
+      "end": 78.5
+    },
+    {
+      "word": "subtracting",
+      "start": 78.5,
+      "end": 79.14
+    },
+    {
+      "word": "circuits",
+      "start": 79.14,
+      "end": 79.66
+    },
+    {
+      "word": "and",
+      "start": 80.56,
+      "end": 80.9
+    },
+    {
+      "word": "polar",
+      "start": 80.9,
+      "end": 81.24
+    },
+    {
+      "word": "form",
+      "start": 81.24,
+      "end": 81.66
+    },
+    {
+      "word": "magnitude",
+      "start": 81.66,
+      "end": 82.18
+    },
+    {
+      "word": "Z",
+      "start": 82.18,
+      "end": 82.58
+    },
+    {
+      "word": "at",
+      "start": 82.58,
+      "end": 82.88
+    },
+    {
+      "word": "an",
+      "start": 82.88,
+      "end": 83.02
+    },
+    {
+      "word": "angle",
+      "start": 83.02,
+      "end": 83.36
+    },
+    {
+      "word": "theta",
+      "start": 83.36,
+      "end": 83.78
+    },
+    {
+      "word": "which",
+      "start": 83.78,
+      "end": 84.52
+    },
+    {
+      "word": "saves",
+      "start": 84.52,
+      "end": 84.84
+    },
+    {
+      "word": "you",
+      "start": 84.84,
+      "end": 85.08
+    },
+    {
+      "word": "a",
+      "start": 85.08,
+      "end": 85.24
+    },
+    {
+      "word": "ton",
+      "start": 85.24,
+      "end": 85.42
+    },
+    {
+      "word": "of",
+      "start": 85.42,
+      "end": 85.66
+    },
+    {
+      "word": "headache",
+      "start": 85.66,
+      "end": 85.94
+    },
+    {
+      "word": "when",
+      "start": 85.94,
+      "end": 86.24
+    },
+    {
+      "word": "you",
+      "start": 86.24,
+      "end": 86.4
+    },
+    {
+      "word": "are",
+      "start": 86.4,
+      "end": 86.48
+    },
+    {
+      "word": "multiplying",
+      "start": 86.48,
+      "end": 86.96
+    },
+    {
+      "word": "or",
+      "start": 86.96,
+      "end": 87.26
+    },
+    {
+      "word": "dividing.",
+      "start": 87.26,
+      "end": 87.68
+    },
+    {
+      "word": "Same",
+      "start": 88.36,
+      "end": 88.64
+    },
+    {
+      "word": "exact",
+      "start": 88.64,
+      "end": 88.98
+    },
+    {
+      "word": "point,",
+      "start": 88.98,
+      "end": 89.36
+    },
+    {
+      "word": "just",
+      "start": 89.68,
+      "end": 89.9
+    },
+    {
+      "word": "two",
+      "start": 89.9,
+      "end": 90.14
+    },
+    {
+      "word": "different",
+      "start": 90.14,
+      "end": 90.44
+    },
+    {
+      "word": "languages.",
+      "start": 90.44,
+      "end": 90.94
+    },
+    {
+      "word": "Now",
+      "start": 91.48,
+      "end": 91.74
+    },
+    {
+      "word": "let's",
+      "start": 91.74,
+      "end": 92.6
+    },
+    {
+      "word": "put",
+      "start": 92.6,
+      "end": 92.88
+    },
+    {
+      "word": "components",
+      "start": 92.88,
+      "end": 93.42
+    },
+    {
+      "word": "in",
+      "start": 93.42,
+      "end": 93.72
+    },
+    {
+      "word": "series.",
+      "start": 93.72,
+      "end": 94.1
+    },
+    {
+      "word": "In",
+      "start": 95.04,
+      "end": 95.36
+    },
+    {
+      "word": "a",
+      "start": 95.36,
+      "end": 95.48
+    },
+    {
+      "word": "series",
+      "start": 95.48,
+      "end": 95.82
+    },
+    {
+      "word": "RL",
+      "start": 95.82,
+      "end": 96.42
+    },
+    {
+      "word": "circuit",
+      "start": 96.42,
+      "end": 96.82
+    },
+    {
+      "word": "the",
+      "start": 96.82,
+      "end": 97.38
+    },
+    {
+      "word": "inductor",
+      "start": 97.38,
+      "end": 97.9
+    },
+    {
+      "word": "pulls",
+      "start": 97.9,
+      "end": 98.58
+    },
+    {
+      "word": "the",
+      "start": 98.58,
+      "end": 98.82
+    },
+    {
+      "word": "voltage",
+      "start": 98.82,
+      "end": 99.14
+    },
+    {
+      "word": "upward",
+      "start": 99.14,
+      "end": 99.66
+    },
+    {
+      "word": "so",
+      "start": 99.66,
+      "end": 100.16
+    },
+    {
+      "word": "current",
+      "start": 100.16,
+      "end": 100.46
+    },
+    {
+      "word": "ends",
+      "start": 100.46,
+      "end": 100.92
+    },
+    {
+      "word": "up",
+      "start": 100.92,
+      "end": 101.1
+    },
+    {
+      "word": "lagging",
+      "start": 101.1,
+      "end": 101.42
+    },
+    {
+      "word": "behind.",
+      "start": 101.42,
+      "end": 101.82
+    },
+    {
+      "word": "We",
+      "start": 102.8,
+      "end": 103.02
+    },
+    {
+      "word": "call",
+      "start": 103.02,
+      "end": 103.2
+    },
+    {
+      "word": "that",
+      "start": 103.2,
+      "end": 103.48
+    },
+    {
+      "word": "a",
+      "start": 103.48,
+      "end": 103.66
+    },
+    {
+      "word": "lagging",
+      "start": 103.66,
+      "end": 104.0
+    },
+    {
+      "word": "power",
+      "start": 104.0,
+      "end": 104.24
+    },
+    {
+      "word": "factor.",
+      "start": 104.24,
+      "end": 104.7
+    },
+    {
+      "word": "In",
+      "start": 105.46,
+      "end": 106.14
+    },
+    {
+      "word": "a",
+      "start": 106.14,
+      "end": 106.24
+    },
+    {
+      "word": "series",
+      "start": 106.24,
+      "end": 106.52
+    },
+    {
+      "word": "RC",
+      "start": 106.52,
+      "end": 106.96
+    },
+    {
+      "word": "circuit",
+      "start": 106.96,
+      "end": 107.46
+    },
+    {
+      "word": "the",
+      "start": 107.46,
+      "end": 107.98
+    },
+    {
+      "word": "exact",
+      "start": 107.98,
+      "end": 108.4
+    },
+    {
+      "word": "opposite.",
+      "start": 108.4,
+      "end": 108.88
+    },
+    {
+      "word": "The",
+      "start": 109.66,
+      "end": 109.86
+    },
+    {
+      "word": "capacitor",
+      "start": 109.86,
+      "end": 110.3
+    },
+    {
+      "word": "pushes",
+      "start": 110.3,
+      "end": 110.72
+    },
+    {
+      "word": "voltage",
+      "start": 110.72,
+      "end": 111.14
+    },
+    {
+      "word": "down",
+      "start": 111.14,
+      "end": 111.54
+    },
+    {
+      "word": "so",
+      "start": 111.54,
+      "end": 111.84
+    },
+    {
+      "word": "current",
+      "start": 111.84,
+      "end": 112.14
+    },
+    {
+      "word": "leads",
+      "start": 112.14,
+      "end": 112.46
+    },
+    {
+      "word": "ahead",
+      "start": 112.46,
+      "end": 112.88
+    },
+    {
+      "word": "a",
+      "start": 112.88,
+      "end": 113.1
+    },
+    {
+      "word": "leading",
+      "start": 113.1,
+      "end": 113.32
+    },
+    {
+      "word": "power",
+      "start": 113.32,
+      "end": 113.64
+    },
+    {
+      "word": "factor.",
+      "start": 113.64,
+      "end": 114.08
+    },
+    {
+      "word": "And",
+      "start": 114.72,
+      "end": 115.36
+    },
+    {
+      "word": "when",
+      "start": 115.36,
+      "end": 115.5
+    },
+    {
+      "word": "you",
+      "start": 115.5,
+      "end": 115.66
+    },
+    {
+      "word": "put",
+      "start": 115.66,
+      "end": 115.82
+    },
+    {
+      "word": "all",
+      "start": 115.82,
+      "end": 116.1
+    },
+    {
+      "word": "three",
+      "start": 116.1,
+      "end": 116.42
+    },
+    {
+      "word": "RL",
+      "start": 116.42,
+      "end": 117.02
+    },
+    {
+      "word": "and",
+      "start": 117.02,
+      "end": 117.3
+    },
+    {
+      "word": "C",
+      "start": 117.3,
+      "end": 117.54
+    },
+    {
+      "word": "in",
+      "start": 117.54,
+      "end": 117.78
+    },
+    {
+      "word": "the",
+      "start": 117.78,
+      "end": 117.9
+    },
+    {
+      "word": "same",
+      "start": 117.9,
+      "end": 118.16
+    },
+    {
+      "word": "loop,",
+      "start": 118.16,
+      "end": 118.36
+    },
+    {
+      "word": "that's",
+      "start": 119.22,
+      "end": 119.68
+    },
+    {
+      "word": "a",
+      "start": 119.68,
+      "end": 119.76
+    },
+    {
+      "word": "tug",
+      "start": 119.76,
+      "end": 119.94
+    },
+    {
+      "word": "of",
+      "start": 119.94,
+      "end": 120.16
+    },
+    {
+      "word": "war.",
+      "start": 120.16,
+      "end": 120.4
+    },
+    {
+      "word": "XL",
+      "start": 120.68,
+      "end": 121.02
+    },
+    {
+      "word": "pulls",
+      "start": 121.02,
+      "end": 121.38
+    },
+    {
+      "word": "up,",
+      "start": 121.38,
+      "end": 121.66
+    },
+    {
+      "word": "XC",
+      "start": 121.8,
+      "end": 122.1
+    },
+    {
+      "word": "pulls",
+      "start": 122.1,
+      "end": 122.34
+    },
+    {
+      "word": "down",
+      "start": 122.34,
+      "end": 122.62
+    },
+    {
+      "word": "and",
+      "start": 122.62,
+      "end": 123.16
+    },
+    {
+      "word": "whichever",
+      "start": 123.16,
+      "end": 123.48
+    },
+    {
+      "word": "one",
+      "start": 123.48,
+      "end": 123.84
+    },
+    {
+      "word": "is",
+      "start": 123.84,
+      "end": 124.06
+    },
+    {
+      "word": "stronger",
+      "start": 124.06,
+      "end": 124.52
+    },
+    {
+      "word": "decides",
+      "start": 124.52,
+      "end": 124.96
+    },
+    {
+      "word": "how",
+      "start": 124.96,
+      "end": 125.34
+    },
+    {
+      "word": "your",
+      "start": 125.34,
+      "end": 125.54
+    },
+    {
+      "word": "circuit",
+      "start": 125.54,
+      "end": 125.9
+    },
+    {
+      "word": "behaves.",
+      "start": 125.9,
+      "end": 126.38
+    },
+    {
+      "word": "Divide",
+      "start": 126.88,
+      "end": 127.3
+    },
+    {
+      "word": "every",
+      "start": 127.3,
+      "end": 127.66
+    },
+    {
+      "word": "voltage",
+      "start": 127.66,
+      "end": 128.02
+    },
+    {
+      "word": "arrow",
+      "start": 128.02,
+      "end": 128.34
+    },
+    {
+      "word": "by",
+      "start": 128.34,
+      "end": 128.58
+    },
+    {
+      "word": "the",
+      "start": 128.58,
+      "end": 128.74
+    },
+    {
+      "word": "current",
+      "start": 128.74,
+      "end": 129.02
+    },
+    {
+      "word": "I",
+      "start": 129.02,
+      "end": 129.36
+    },
+    {
+      "word": "and",
+      "start": 129.36,
+      "end": 130.02
+    },
+    {
+      "word": "boom",
+      "start": 130.02,
+      "end": 130.22
+    },
+    {
+      "word": "your",
+      "start": 130.22,
+      "end": 130.92
+    },
+    {
+      "word": "voltage",
+      "start": 130.92,
+      "end": 131.38
+    },
+    {
+      "word": "triangle",
+      "start": 131.38,
+      "end": 131.92
+    },
+    {
+      "word": "morphs",
+      "start": 131.92,
+      "end": 132.46
+    },
+    {
+      "word": "straight",
+      "start": 132.46,
+      "end": 132.64
+    },
+    {
+      "word": "into",
+      "start": 132.64,
+      "end": 132.98
+    },
+    {
+      "word": "the",
+      "start": 132.98,
+      "end": 133.2
+    },
+    {
+      "word": "impedance",
+      "start": 133.2,
+      "end": 133.56
+    },
+    {
+      "word": "triangle.",
+      "start": 133.56,
+      "end": 134.1
+    },
+    {
+      "word": "And",
+      "start": 135.64,
+      "end": 136.28
+    },
+    {
+      "word": "here's",
+      "start": 136.28,
+      "end": 136.56
+    },
+    {
+      "word": "my",
+      "start": 136.56,
+      "end": 136.7
+    },
+    {
+      "word": "favorite",
+      "start": 136.7,
+      "end": 137.02
+    },
+    {
+      "word": "part,",
+      "start": 137.02,
+      "end": 137.4
+    },
+    {
+      "word": "the",
+      "start": 137.72,
+      "end": 137.8
+    },
+    {
+      "word": "power",
+      "start": 137.8,
+      "end": 138.0
+    },
+    {
+      "word": "triangle.",
+      "start": 138.0,
+      "end": 138.38
+    },
+    {
+      "word": "Take",
+      "start": 139.2,
+      "end": 139.6
+    },
+    {
+      "word": "that",
+      "start": 139.6,
+      "end": 139.82
+    },
+    {
+      "word": "impedance",
+      "start": 139.82,
+      "end": 140.2
+    },
+    {
+      "word": "triangle,",
+      "start": 140.2,
+      "end": 140.78
+    },
+    {
+      "word": "scale",
+      "start": 141.26,
+      "end": 141.44
+    },
+    {
+      "word": "it",
+      "start": 141.44,
+      "end": 141.68
+    },
+    {
+      "word": "up",
+      "start": 141.68,
+      "end": 141.9
+    },
+    {
+      "word": "and",
+      "start": 141.9,
+      "end": 142.4
+    },
+    {
+      "word": "you",
+      "start": 142.4,
+      "end": 142.54
+    },
+    {
+      "word": "get",
+      "start": 142.54,
+      "end": 142.68
+    },
+    {
+      "word": "the",
+      "start": 142.68,
+      "end": 142.86
+    },
+    {
+      "word": "three",
+      "start": 142.86,
+      "end": 143.1
+    },
+    {
+      "word": "types",
+      "start": 143.1,
+      "end": 143.44
+    },
+    {
+      "word": "of",
+      "start": 143.44,
+      "end": 143.62
+    },
+    {
+      "word": "power",
+      "start": 143.62,
+      "end": 143.92
+    },
+    {
+      "word": "every",
+      "start": 143.92,
+      "end": 144.42
+    },
+    {
+      "word": "electrical",
+      "start": 144.42,
+      "end": 144.9
+    },
+    {
+      "word": "engineer",
+      "start": 144.9,
+      "end": 145.42
+    },
+    {
+      "word": "lives",
+      "start": 145.42,
+      "end": 145.84
+    },
+    {
+      "word": "with.",
+      "start": 145.84,
+      "end": 146.22
+    },
+    {
+      "word": "At",
+      "start": 146.78,
+      "end": 147.24
+    },
+    {
+      "word": "the",
+      "start": 147.24,
+      "end": 147.4
+    },
+    {
+      "word": "base",
+      "start": 147.4,
+      "end": 147.6
+    },
+    {
+      "word": "in",
+      "start": 147.6,
+      "end": 148.06
+    },
+    {
+      "word": "kilowatts",
+      "start": 148.06,
+      "end": 148.74
+    },
+    {
+      "word": "is",
+      "start": 148.74,
+      "end": 148.96
+    },
+    {
+      "word": "active",
+      "start": 148.96,
+      "end": 149.32
+    },
+    {
+      "word": "power",
+      "start": 149.32,
+      "end": 149.74
+    },
+    {
+      "word": "P,",
+      "start": 149.74,
+      "end": 150.16
+    },
+    {
+      "word": "that's",
+      "start": 150.72,
+      "end": 151.12
+    },
+    {
+      "word": "the",
+      "start": 151.12,
+      "end": 151.26
+    },
+    {
+      "word": "real",
+      "start": 151.26,
+      "end": 151.52
+    },
+    {
+      "word": "useful",
+      "start": 151.52,
+      "end": 151.98
+    },
+    {
+      "word": "work.",
+      "start": 151.98,
+      "end": 152.4
+    },
+    {
+      "word": "Standing",
+      "start": 153.08,
+      "end": 153.48
+    },
+    {
+      "word": "vertically",
+      "start": 153.48,
+      "end": 153.96
+    },
+    {
+      "word": "in",
+      "start": 153.96,
+      "end": 154.38
+    },
+    {
+      "word": "kilowatts",
+      "start": 154.38,
+      "end": 155.14
+    },
+    {
+      "word": "is",
+      "start": 155.14,
+      "end": 155.62
+    },
+    {
+      "word": "reactive",
+      "start": 155.62,
+      "end": 156.16
+    },
+    {
+      "word": "power,",
+      "start": 156.16,
+      "end": 156.7
+    },
+    {
+      "word": "Q",
+      "start": 157.0,
+      "end": 157.22
+    },
+    {
+      "word": "energy",
+      "start": 157.22,
+      "end": 157.62
+    },
+    {
+      "word": "just",
+      "start": 157.62,
+      "end": 158.06
+    },
+    {
+      "word": "bouncing",
+      "start": 158.06,
+      "end": 158.48
+    },
+    {
+      "word": "back",
+      "start": 158.48,
+      "end": 158.86
+    },
+    {
+      "word": "and",
+      "start": 158.86,
+      "end": 159.1
+    },
+    {
+      "word": "forth",
+      "start": 159.1,
+      "end": 159.36
+    },
+    {
+      "word": "between",
+      "start": 159.36,
+      "end": 159.8
+    },
+    {
+      "word": "the",
+      "start": 159.8,
+      "end": 160.02
+    },
+    {
+      "word": "inductor",
+      "start": 160.02,
+      "end": 160.5
+    },
+    {
+      "word": "and",
+      "start": 160.5,
+      "end": 160.8
+    },
+    {
+      "word": "capacitor.",
+      "start": 160.8,
+      "end": 161.34
+    },
+    {
+      "word": "And",
+      "start": 162.16,
+      "end": 162.6
+    },
+    {
+      "word": "the",
+      "start": 162.6,
+      "end": 162.74
+    },
+    {
+      "word": "high",
+      "start": 162.74,
+      "end": 162.92
+    },
+    {
+      "word": "porton",
+      "start": 162.92,
+      "end": 163.32
+    },
+    {
+      "word": "use",
+      "start": 163.32,
+      "end": 163.56
+    },
+    {
+      "word": "in",
+      "start": 163.56,
+      "end": 163.88
+    },
+    {
+      "word": "KVA",
+      "start": 163.88,
+      "end": 164.36
+    },
+    {
+      "word": "is",
+      "start": 164.36,
+      "end": 165.08
+    },
+    {
+      "word": "apparent",
+      "start": 165.08,
+      "end": 165.4
+    },
+    {
+      "word": "power",
+      "start": 165.4,
+      "end": 165.82
+    },
+    {
+      "word": "S.",
+      "start": 165.82,
+      "end": 166.26
+    },
+    {
+      "word": "The",
+      "start": 166.94,
+      "end": 167.02
+    },
+    {
+      "word": "total",
+      "start": 167.02,
+      "end": 167.34
+    },
+    {
+      "word": "load",
+      "start": 167.34,
+      "end": 167.64
+    },
+    {
+      "word": "your",
+      "start": 167.64,
+      "end": 167.86
+    },
+    {
+      "word": "transformer",
+      "start": 167.86,
+      "end": 168.38
+    },
+    {
+      "word": "or",
+      "start": 168.38,
+      "end": 168.68
+    },
+    {
+      "word": "generator",
+      "start": 168.68,
+      "end": 169.16
+    },
+    {
+      "word": "actually",
+      "start": 169.16,
+      "end": 169.62
+    },
+    {
+      "word": "has",
+      "start": 169.62,
+      "end": 169.86
+    },
+    {
+      "word": "to",
+      "start": 169.86,
+      "end": 170.04
+    },
+    {
+      "word": "supply.",
+      "start": 170.04,
+      "end": 170.4
+    },
+    {
+      "word": "Think",
+      "start": 171.36,
+      "end": 171.64
+    },
+    {
+      "word": "of",
+      "start": 171.64,
+      "end": 171.78
+    },
+    {
+      "word": "it",
+      "start": 171.78,
+      "end": 171.96
+    },
+    {
+      "word": "like",
+      "start": 171.96,
+      "end": 172.16
+    },
+    {
+      "word": "a",
+      "start": 172.16,
+      "end": 172.32
+    },
+    {
+      "word": "glass",
+      "start": 172.32,
+      "end": 172.56
+    },
+    {
+      "word": "of",
+      "start": 172.56,
+      "end": 172.82
+    },
+    {
+      "word": "cold",
+      "start": 172.82,
+      "end": 173.06
+    },
+    {
+      "word": "drink",
+      "start": 173.06,
+      "end": 173.44
+    },
+    {
+      "word": "with",
+      "start": 173.44,
+      "end": 173.9
+    },
+    {
+      "word": "foam",
+      "start": 173.9,
+      "end": 174.16
+    },
+    {
+      "word": "on",
+      "start": 174.16,
+      "end": 174.36
+    },
+    {
+      "word": "top.",
+      "start": 174.36,
+      "end": 174.58
+    },
+    {
+      "word": "The",
+      "start": 175.14,
+      "end": 175.24
+    },
+    {
+      "word": "drink",
+      "start": 175.24,
+      "end": 175.46
+    },
+    {
+      "word": "is",
+      "start": 175.46,
+      "end": 175.68
+    },
+    {
+      "word": "your",
+      "start": 175.68,
+      "end": 175.82
+    },
+    {
+      "word": "active",
+      "start": 175.82,
+      "end": 176.16
+    },
+    {
+      "word": "power.",
+      "start": 176.16,
+      "end": 176.6
+    },
+    {
+      "word": "The",
+      "start": 177.18,
+      "end": 177.26
+    },
+    {
+      "word": "foam",
+      "start": 177.26,
+      "end": 177.56
+    },
+    {
+      "word": "is",
+      "start": 177.56,
+      "end": 177.8
+    },
+    {
+      "word": "the",
+      "start": 177.8,
+      "end": 177.96
+    },
+    {
+      "word": "reactive",
+      "start": 177.96,
+      "end": 178.24
+    },
+    {
+      "word": "power",
+      "start": 178.24,
+      "end": 178.74
+    },
+    {
+      "word": "and",
+      "start": 178.74,
+      "end": 179.14
+    },
+    {
+      "word": "the",
+      "start": 179.14,
+      "end": 179.28
+    },
+    {
+      "word": "whole",
+      "start": 179.28,
+      "end": 179.48
+    },
+    {
+      "word": "glass",
+      "start": 179.48,
+      "end": 179.88
+    },
+    {
+      "word": "that's",
+      "start": 180.44,
+      "end": 180.92
+    },
+    {
+      "word": "apparent",
+      "start": 180.92,
+      "end": 181.32
+    },
+    {
+      "word": "power.",
+      "start": 181.32,
+      "end": 181.84
+    },
+    {
+      "word": "Simple,",
+      "start": 182.2,
+      "end": 182.38
+    },
+    {
+      "word": "right?",
+      "start": 182.54,
+      "end": 182.62
+    },
+    {
+      "word": "Okay,",
+      "start": 183.3,
+      "end": 183.46
+    },
+    {
+      "word": "flip",
+      "start": 183.8,
+      "end": 184.0
+    },
+    {
+      "word": "the",
+      "start": 184.0,
+      "end": 184.18
+    },
+    {
+      "word": "script",
+      "start": 184.18,
+      "end": 184.38
+    },
+    {
+      "word": "for",
+      "start": 184.38,
+      "end": 184.64
+    },
+    {
+      "word": "a",
+      "start": 184.64,
+      "end": 184.76
+    },
+    {
+      "word": "second.",
+      "start": 184.76,
+      "end": 185.04
+    },
+    {
+      "word": "What",
+      "start": 185.26,
+      "end": 185.36
+    },
+    {
+      "word": "if",
+      "start": 185.36,
+      "end": 185.58
+    },
+    {
+      "word": "we",
+      "start": 185.58,
+      "end": 185.66
+    },
+    {
+      "word": "connect",
+      "start": 185.66,
+      "end": 185.96
+    },
+    {
+      "word": "R",
+      "start": 185.96,
+      "end": 186.52
+    },
+    {
+      "word": "L",
+      "start": 186.52,
+      "end": 187.3
+    },
+    {
+      "word": "and",
+      "start": 187.3,
+      "end": 187.6
+    },
+    {
+      "word": "C",
+      "start": 187.6,
+      "end": 187.88
+    },
+    {
+      "word": "in",
+      "start": 187.88,
+      "end": 188.22
+    },
+    {
+      "word": "parallel",
+      "start": 188.22,
+      "end": 188.62
+    },
+    {
+      "word": "instead",
+      "start": 188.62,
+      "end": 189.18
+    },
+    {
+      "word": "of",
+      "start": 189.18,
+      "end": 189.38
+    },
+    {
+      "word": "series?",
+      "start": 189.38,
+      "end": 189.76
+    },
+    {
+      "word": "Suddenly,",
+      "start": 190.92,
+      "end": 191.44
+    },
+    {
+      "word": "impedance",
+      "start": 192.08,
+      "end": 192.48
+    },
+    {
+      "word": "Z",
+      "start": 192.48,
+      "end": 192.88
+    },
+    {
+      "word": "gets",
+      "start": 192.88,
+      "end": 193.18
+    },
+    {
+      "word": "messy",
+      "start": 193.18,
+      "end": 193.64
+    },
+    {
+      "word": "to",
+      "start": 193.64,
+      "end": 193.84
+    },
+    {
+      "word": "add",
+      "start": 193.84,
+      "end": 194.1
+    },
+    {
+      "word": "infractions.",
+      "start": 194.1,
+      "end": 194.82
+    },
+    {
+      "word": "So",
+      "start": 194.82,
+      "end": 195.42
+    },
+    {
+      "word": "engineers",
+      "start": 195.42,
+      "end": 195.78
+    },
+    {
+      "word": "do",
+      "start": 195.78,
+      "end": 196.12
+    },
+    {
+      "word": "something",
+      "start": 196.12,
+      "end": 196.46
+    },
+    {
+      "word": "clever.",
+      "start": 196.46,
+      "end": 196.88
+    },
+    {
+      "word": "We",
+      "start": 197.24,
+      "end": 197.5
+    },
+    {
+      "word": "flip",
+      "start": 197.5,
+      "end": 197.76
+    },
+    {
+      "word": "it",
+      "start": 197.76,
+      "end": 198.0
+    },
+    {
+      "word": "upside",
+      "start": 198.0,
+      "end": 198.3
+    },
+    {
+      "word": "down.",
+      "start": 198.3,
+      "end": 198.7
+    },
+    {
+      "word": "One",
+      "start": 199.58,
+      "end": 199.72
+    },
+    {
+      "word": "over",
+      "start": 199.72,
+      "end": 200.04
+    },
+    {
+      "word": "Z",
+      "start": 200.04,
+      "end": 200.3
+    },
+    {
+      "word": "gives",
+      "start": 200.3,
+      "end": 200.6
+    },
+    {
+      "word": "us",
+      "start": 200.6,
+      "end": 200.96
+    },
+    {
+      "word": "admittance",
+      "start": 200.96,
+      "end": 201.7
+    },
+    {
+      "word": "Y",
+      "start": 201.7,
+      "end": 202.14
+    },
+    {
+      "word": "measured",
+      "start": 202.14,
+      "end": 202.88
+    },
+    {
+      "word": "in",
+      "start": 202.88,
+      "end": 203.12
+    },
+    {
+      "word": "Siemens.",
+      "start": 203.12,
+      "end": 203.56
+    },
+    {
+      "word": "Its",
+      "start": 203.88,
+      "end": 204.16
+    },
+    {
+      "word": "horizontal",
+      "start": 204.16,
+      "end": 204.54
+    },
+    {
+      "word": "part",
+      "start": 204.54,
+      "end": 204.98
+    },
+    {
+      "word": "is",
+      "start": 204.98,
+      "end": 205.28
+    },
+    {
+      "word": "conductance",
+      "start": 205.28,
+      "end": 205.92
+    },
+    {
+      "word": "G",
+      "start": 205.92,
+      "end": 206.2
+    },
+    {
+      "word": "and",
+      "start": 206.2,
+      "end": 206.82
+    },
+    {
+      "word": "its",
+      "start": 206.82,
+      "end": 206.96
+    },
+    {
+      "word": "vertical",
+      "start": 206.96,
+      "end": 207.34
+    },
+    {
+      "word": "part",
+      "start": 207.34,
+      "end": 207.64
+    },
+    {
+      "word": "is",
+      "start": 207.64,
+      "end": 208.22
+    },
+    {
+      "word": "susceptance",
+      "start": 208.22,
+      "end": 209.08
+    },
+    {
+      "word": "B.",
+      "start": 209.08,
+      "end": 209.44
+    },
+    {
+      "word": "Because",
+      "start": 210.08,
+      "end": 210.64
+    },
+    {
+      "word": "voltage",
+      "start": 210.64,
+      "end": 211.04
+    },
+    {
+      "word": "is",
+      "start": 211.04,
+      "end": 211.26
+    },
+    {
+      "word": "now",
+      "start": 211.26,
+      "end": 211.42
+    },
+    {
+      "word": "the",
+      "start": 211.42,
+      "end": 211.6
+    },
+    {
+      "word": "same",
+      "start": 211.6,
+      "end": 211.88
+    },
+    {
+      "word": "across",
+      "start": 211.88,
+      "end": 212.26
+    },
+    {
+      "word": "every",
+      "start": 212.26,
+      "end": 212.72
+    },
+    {
+      "word": "branch,",
+      "start": 212.72,
+      "end": 213.1
+    },
+    {
+      "word": "we",
+      "start": 213.38,
+      "end": 213.7
+    },
+    {
+      "word": "just",
+      "start": 213.7,
+      "end": 213.86
+    },
+    {
+      "word": "add",
+      "start": 213.86,
+      "end": 214.18
+    },
+    {
+      "word": "the",
+      "start": 214.18,
+      "end": 214.38
+    },
+    {
+      "word": "branch",
+      "start": 214.38,
+      "end": 214.6
+    },
+    {
+      "word": "currents",
+      "start": 214.6,
+      "end": 214.94
+    },
+    {
+      "word": "together",
+      "start": 214.94,
+      "end": 215.5
+    },
+    {
+      "word": "and",
+      "start": 215.5,
+      "end": 216.16
+    },
+    {
+      "word": "the",
+      "start": 216.16,
+      "end": 216.3
+    },
+    {
+      "word": "math",
+      "start": 216.3,
+      "end": 216.5
+    },
+    {
+      "word": "stays",
+      "start": 216.5,
+      "end": 216.88
+    },
+    {
+      "word": "clean.",
+      "start": 216.88,
+      "end": 217.2
+    },
+    {
+      "word": "Now",
+      "start": 217.44,
+      "end": 217.66
+    },
+    {
+      "word": "for",
+      "start": 217.66,
+      "end": 218.7
+    },
+    {
+      "word": "the",
+      "start": 218.7,
+      "end": 218.84
+    },
+    {
+      "word": "grand",
+      "start": 218.84,
+      "end": 219.06
+    },
+    {
+      "word": "finale",
+      "start": 219.06,
+      "end": 219.44
+    },
+    {
+      "word": "of",
+      "start": 219.44,
+      "end": 219.88
+    },
+    {
+      "word": "unit",
+      "start": 219.88,
+      "end": 220.08
+    },
+    {
+      "word": "two",
+      "start": 220.08,
+      "end": 220.48
+    },
+    {
+      "word": "resonance.",
+      "start": 220.48,
+      "end": 221.4
+    },
+    {
+      "word": "In",
+      "start": 222.16,
+      "end": 222.84
+    },
+    {
+      "word": "a",
+      "start": 222.84,
+      "end": 222.94
+    },
+    {
+      "word": "series,",
+      "start": 222.94,
+      "end": 223.26
+    },
+    {
+      "word": "R",
+      "start": 223.58,
+      "end": 223.76
+    },
+    {
+      "word": "L",
+      "start": 223.76,
+      "end": 224.04
+    },
+    {
+      "word": "C",
+      "start": 224.04,
+      "end": 224.32
+    },
+    {
+      "word": "circuit.",
+      "start": 224.32,
+      "end": 224.9
+    },
+    {
+      "word": "Imagine",
+      "start": 225.44,
+      "end": 225.84
+    },
+    {
+      "word": "slowly",
+      "start": 225.84,
+      "end": 226.4
+    },
+    {
+      "word": "sweeping",
+      "start": 226.4,
+      "end": 226.72
+    },
+    {
+      "word": "the",
+      "start": 226.72,
+      "end": 226.96
+    },
+    {
+      "word": "frequency",
+      "start": 226.96,
+      "end": 227.32
+    },
+    {
+      "word": "knob",
+      "start": 227.32,
+      "end": 227.72
+    },
+    {
+      "word": "from",
+      "start": 227.72,
+      "end": 228.1
+    },
+    {
+      "word": "low",
+      "start": 228.1,
+      "end": 228.36
+    },
+    {
+      "word": "to",
+      "start": 228.36,
+      "end": 228.54
+    },
+    {
+      "word": "high.",
+      "start": 228.54,
+      "end": 228.84
+    },
+    {
+      "word": "At",
+      "start": 229.32,
+      "end": 229.78
+    },
+    {
+      "word": "one",
+      "start": 229.78,
+      "end": 230.1
+    },
+    {
+      "word": "magical",
+      "start": 230.1,
+      "end": 230.5
+    },
+    {
+      "word": "spot,",
+      "start": 230.5,
+      "end": 230.94
+    },
+    {
+      "word": "the",
+      "start": 231.18,
+      "end": 231.22
+    },
+    {
+      "word": "resonant",
+      "start": 231.22,
+      "end": 231.54
+    },
+    {
+      "word": "frequency",
+      "start": 231.54,
+      "end": 231.92
+    },
+    {
+      "word": "FR",
+      "start": 231.92,
+      "end": 232.5
+    },
+    {
+      "word": "inductive",
+      "start": 232.5,
+      "end": 233.44
+    },
+    {
+      "word": "reactance",
+      "start": 233.44,
+      "end": 233.94
+    },
+    {
+      "word": "XL",
+      "start": 233.94,
+      "end": 234.52
+    },
+    {
+      "word": "becomes",
+      "start": 234.52,
+      "end": 235.2
+    },
+    {
+      "word": "exactly",
+      "start": 235.2,
+      "end": 235.98
+    },
+    {
+      "word": "equal",
+      "start": 235.98,
+      "end": 236.38
+    },
+    {
+      "word": "to",
+      "start": 236.38,
+      "end": 236.56
+    },
+    {
+      "word": "capacitive",
+      "start": 236.56,
+      "end": 237.14
+    },
+    {
+      "word": "reactance",
+      "start": 237.14,
+      "end": 237.76
+    },
+    {
+      "word": "XC.",
+      "start": 237.76,
+      "end": 238.44
+    },
+    {
+      "word": "They",
+      "start": 239.6,
+      "end": 239.82
+    },
+    {
+      "word": "cancel",
+      "start": 239.82,
+      "end": 240.14
+    },
+    {
+      "word": "each",
+      "start": 240.14,
+      "end": 240.4
+    },
+    {
+      "word": "other",
+      "start": 240.4,
+      "end": 240.6
+    },
+    {
+      "word": "out",
+      "start": 240.6,
+      "end": 240.92
+    },
+    {
+      "word": "completely.",
+      "start": 240.92,
+      "end": 241.6
+    },
+    {
+      "word": "All",
+      "start": 242.18,
+      "end": 242.46
+    },
+    {
+      "word": "that's",
+      "start": 242.46,
+      "end": 242.74
+    },
+    {
+      "word": "left",
+      "start": 242.74,
+      "end": 242.86
+    },
+    {
+      "word": "is",
+      "start": 242.86,
+      "end": 243.14
+    },
+    {
+      "word": "pure",
+      "start": 243.14,
+      "end": 243.38
+    },
+    {
+      "word": "resistance",
+      "start": 243.38,
+      "end": 243.88
+    },
+    {
+      "word": "R",
+      "start": 243.88,
+      "end": 244.44
+    },
+    {
+      "word": "impedance",
+      "start": 244.44,
+      "end": 244.86
+    },
+    {
+      "word": "hits",
+      "start": 244.86,
+      "end": 245.22
+    },
+    {
+      "word": "its",
+      "start": 245.22,
+      "end": 245.54
+    },
+    {
+      "word": "absolute",
+      "start": 245.54,
+      "end": 245.88
+    },
+    {
+      "word": "minimum",
+      "start": 245.88,
+      "end": 246.36
+    },
+    {
+      "word": "and",
+      "start": 246.36,
+      "end": 246.98
+    },
+    {
+      "word": "current",
+      "start": 246.98,
+      "end": 247.26
+    },
+    {
+      "word": "shoots",
+      "start": 247.26,
+      "end": 247.52
+    },
+    {
+      "word": "up",
+      "start": 247.52,
+      "end": 247.86
+    },
+    {
+      "word": "to",
+      "start": 247.86,
+      "end": 248.02
+    },
+    {
+      "word": "a",
+      "start": 248.02,
+      "end": 248.12
+    },
+    {
+      "word": "massive",
+      "start": 248.12,
+      "end": 248.36
+    },
+    {
+      "word": "spike.",
+      "start": 248.36,
+      "end": 248.72
+    },
+    {
+      "word": "That's",
+      "start": 249.16,
+      "end": 249.56
+    },
+    {
+      "word": "why",
+      "start": 249.56,
+      "end": 249.68
+    },
+    {
+      "word": "we",
+      "start": 249.68,
+      "end": 249.8
+    },
+    {
+      "word": "call",
+      "start": 249.8,
+      "end": 250.02
+    },
+    {
+      "word": "it",
+      "start": 250.02,
+      "end": 250.2
+    },
+    {
+      "word": "an",
+      "start": 250.2,
+      "end": 250.48
+    },
+    {
+      "word": "acceptor",
+      "start": 250.48,
+      "end": 251.06
+    },
+    {
+      "word": "circuit.",
+      "start": 251.06,
+      "end": 251.42
+    },
+    {
+      "word": "Look",
+      "start": 252.2,
+      "end": 252.8
+    },
+    {
+      "word": "closely",
+      "start": 252.8,
+      "end": 253.44
+    },
+    {
+      "word": "at",
+      "start": 253.44,
+      "end": 253.72
+    },
+    {
+      "word": "the",
+      "start": 253.72,
+      "end": 253.82
+    },
+    {
+      "word": "peak.",
+      "start": 253.82,
+      "end": 254.0
+    },
+    {
+      "word": "Drop",
+      "start": 254.72,
+      "end": 254.86
+    },
+    {
+      "word": "down",
+      "start": 254.86,
+      "end": 255.16
+    },
+    {
+      "word": "to",
+      "start": 255.16,
+      "end": 255.36
+    },
+    {
+      "word": "0",
+      "start": 255.36,
+      "end": 255.48
+    },
+    {
+      "word": ".707",
+      "start": 255.48,
+      "end": 256.36
+    },
+    {
+      "word": "of",
+      "start": 256.36,
+      "end": 256.6
+    },
+    {
+      "word": "that",
+      "start": 256.6,
+      "end": 256.78
+    },
+    {
+      "word": "maximum",
+      "start": 256.78,
+      "end": 257.22
+    },
+    {
+      "word": "current.",
+      "start": 257.22,
+      "end": 257.58
+    },
+    {
+      "word": "Those",
+      "start": 258.14,
+      "end": 258.44
+    },
+    {
+      "word": "two",
+      "start": 258.44,
+      "end": 258.72
+    },
+    {
+      "word": "edges",
+      "start": 258.72,
+      "end": 259.0
+    },
+    {
+      "word": "are",
+      "start": 259.0,
+      "end": 259.3
+    },
+    {
+      "word": "your",
+      "start": 259.3,
+      "end": 259.42
+    },
+    {
+      "word": "half",
+      "start": 259.42,
+      "end": 259.66
+    },
+    {
+      "word": "power",
+      "start": 259.66,
+      "end": 259.88
+    },
+    {
+      "word": "frequencies,",
+      "start": 259.88,
+      "end": 260.44
+    },
+    {
+      "word": "F1",
+      "start": 261.04,
+      "end": 261.48
+    },
+    {
+      "word": "and",
+      "start": 261.48,
+      "end": 261.84
+    },
+    {
+      "word": "F2.",
+      "start": 261.84,
+      "end": 262.26
+    },
+    {
+      "word": "The",
+      "start": 262.68,
+      "end": 262.78
+    },
+    {
+      "word": "gap",
+      "start": 262.78,
+      "end": 262.98
+    },
+    {
+      "word": "between",
+      "start": 262.98,
+      "end": 263.32
+    },
+    {
+      "word": "them",
+      "start": 263.32,
+      "end": 263.54
+    },
+    {
+      "word": "is",
+      "start": 263.54,
+      "end": 263.82
+    },
+    {
+      "word": "your",
+      "start": 263.82,
+      "end": 263.96
+    },
+    {
+      "word": "bandwidth",
+      "start": 263.96,
+      "end": 264.28
+    },
+    {
+      "word": "and",
+      "start": 264.78,
+      "end": 265.08
+    },
+    {
+      "word": "the",
+      "start": 265.08,
+      "end": 265.22
+    },
+    {
+      "word": "sharper",
+      "start": 265.22,
+      "end": 265.52
+    },
+    {
+      "word": "dollar",
+      "start": 265.52,
+      "end": 265.92
+    },
+    {
+      "word": "and",
+      "start": 265.92,
+      "end": 266.36
+    },
+    {
+      "word": "narrower",
+      "start": 266.36,
+      "end": 266.66
+    },
+    {
+      "word": "that",
+      "start": 266.66,
+      "end": 266.9
+    },
+    {
+      "word": "peak",
+      "start": 266.9,
+      "end": 267.18
+    },
+    {
+      "word": "is",
+      "start": 267.18,
+      "end": 267.66
+    },
+    {
+      "word": "the",
+      "start": 267.66,
+      "end": 268.9
+    },
+    {
+      "word": "higher",
+      "start": 268.9,
+      "end": 269.24
+    },
+    {
+      "word": "your",
+      "start": 269.24,
+      "end": 269.52
+    },
+    {
+      "word": "quality",
+      "start": 269.52,
+      "end": 269.92
+    },
+    {
+      "word": "factor",
+      "start": 269.92,
+      "end": 270.38
+    },
+    {
+      "word": "or",
+      "start": 270.38,
+      "end": 270.72
+    },
+    {
+      "word": "Q",
+      "start": 270.72,
+      "end": 270.96
+    },
+    {
+      "word": "factor.",
+      "start": 270.96,
+      "end": 271.44
+    },
+    {
+      "word": "And",
+      "start": 272.18,
+      "end": 272.78
+    },
+    {
+      "word": "in",
+      "start": 272.78,
+      "end": 272.98
+    },
+    {
+      "word": "a",
+      "start": 272.98,
+      "end": 273.06
+    },
+    {
+      "word": "parallel",
+      "start": 273.06,
+      "end": 273.36
+    },
+    {
+      "word": "tank",
+      "start": 273.36,
+      "end": 273.64
+    },
+    {
+      "word": "circuit,",
+      "start": 273.64,
+      "end": 274.12
+    },
+    {
+      "word": "everything",
+      "start": 274.3,
+      "end": 274.7
+    },
+    {
+      "word": "flips.",
+      "start": 274.7,
+      "end": 275.14
+    },
+    {
+      "word": "At",
+      "start": 275.82,
+      "end": 275.96
+    },
+    {
+      "word": "resonance,",
+      "start": 275.96,
+      "end": 276.4
+    },
+    {
+      "word": "impedance",
+      "start": 276.88,
+      "end": 277.14
+    },
+    {
+      "word": "rockets",
+      "start": 277.14,
+      "end": 277.54
+    },
+    {
+      "word": "to",
+      "start": 277.54,
+      "end": 277.84
+    },
+    {
+      "word": "a",
+      "start": 277.84,
+      "end": 277.94
+    },
+    {
+      "word": "maximum",
+      "start": 277.94,
+      "end": 278.36
+    },
+    {
+      "word": "and",
+      "start": 278.86,
+      "end": 279.16
+    },
+    {
+      "word": "line",
+      "start": 279.16,
+      "end": 279.36
+    },
+    {
+      "word": "current",
+      "start": 279.36,
+      "end": 279.76
+    },
+    {
+      "word": "drops",
+      "start": 279.76,
+      "end": 280.1
+    },
+    {
+      "word": "to",
+      "start": 280.1,
+      "end": 280.4
+    },
+    {
+      "word": "a",
+      "start": 280.4,
+      "end": 280.5
+    },
+    {
+      "word": "tiny",
+      "start": 280.5,
+      "end": 280.74
+    },
+    {
+      "word": "minimum,",
+      "start": 280.74,
+      "end": 281.16
+    },
+    {
+      "word": "which",
+      "start": 281.52,
+      "end": 281.64
+    },
+    {
+      "word": "is",
+      "start": 281.64,
+      "end": 281.78
+    },
+    {
+      "word": "why",
+      "start": 281.78,
+      "end": 281.98
+    },
+    {
+      "word": "we",
+      "start": 281.98,
+      "end": 282.14
+    },
+    {
+      "word": "call",
+      "start": 282.14,
+      "end": 282.34
+    },
+    {
+      "word": "it",
+      "start": 282.34,
+      "end": 282.58
+    },
+    {
+      "word": "a",
+      "start": 282.58,
+      "end": 282.66
+    },
+    {
+      "word": "rejector",
+      "start": 282.66,
+      "end": 283.5
+    },
+    {
+      "word": "circuit.",
+      "start": 283.5,
+      "end": 283.9
+    },
+    {
+      "word": "Notice",
+      "start": 284.82,
+      "end": 285.22
+    },
+    {
+      "word": "the",
+      "start": 285.22,
+      "end": 285.44
+    },
+    {
+      "word": "one",
+      "start": 285.44,
+      "end": 285.6
+    },
+    {
+      "word": "thing",
+      "start": 285.6,
+      "end": 285.82
+    },
+    {
+      "word": "both",
+      "start": 285.82,
+      "end": 286.08
+    },
+    {
+      "word": "have",
+      "start": 286.08,
+      "end": 286.36
+    },
+    {
+      "word": "in",
+      "start": 286.36,
+      "end": 286.54
+    },
+    {
+      "word": "common.",
+      "start": 286.54,
+      "end": 286.84
+    },
+    {
+      "word": "At",
+      "start": 287.44,
+      "end": 287.56
+    },
+    {
+      "word": "resonance,",
+      "start": 287.56,
+      "end": 287.96
+    },
+    {
+      "word": "the",
+      "start": 288.2,
+      "end": 288.28
+    },
+    {
+      "word": "power",
+      "start": 288.28,
+      "end": 288.5
+    },
+    {
+      "word": "factor",
+      "start": 288.5,
+      "end": 288.86
+    },
+    {
+      "word": "is",
+      "start": 288.86,
+      "end": 289.06
+    },
+    {
+      "word": "always",
+      "start": 289.06,
+      "end": 289.3
+    },
+    {
+      "word": "a",
+      "start": 289.3,
+      "end": 289.52
+    },
+    {
+      "word": "crisp,",
+      "start": 289.52,
+      "end": 289.86
+    },
+    {
+      "word": "clean",
+      "start": 290.54,
+      "end": 290.66
+    },
+    {
+      "word": "unity,",
+      "start": 290.66,
+      "end": 291.46
+    },
+    {
+      "word": "cos",
+      "start": 291.92,
+      "end": 292.22
+    },
+    {
+      "word": "phi",
+      "start": 292.22,
+      "end": 292.64
+    },
+    {
+      "word": "equals",
+      "start": 292.64,
+      "end": 293.08
+    },
+    {
+      "word": "1.",
+      "start": 293.08,
+      "end": 293.5
+    },
+    {
+      "word": "Take",
+      "start": 294.9,
+      "end": 295.1
+    },
+    {
+      "word": "a",
+      "start": 295.1,
+      "end": 295.24
+    },
+    {
+      "word": "moment",
+      "start": 295.24,
+      "end": 295.5
+    },
+    {
+      "word": "to",
+      "start": 295.5,
+      "end": 295.74
+    },
+    {
+      "word": "appreciate",
+      "start": 295.74,
+      "end": 296.2
+    },
+    {
+      "word": "what",
+      "start": 296.2,
+      "end": 296.46
+    },
+    {
+      "word": "you",
+      "start": 296.46,
+      "end": 296.62
+    },
+    {
+      "word": "just",
+      "start": 296.62,
+      "end": 296.8
+    },
+    {
+      "word": "covered,",
+      "start": 296.8,
+      "end": 297.18
+    },
+    {
+      "word": "J",
+      "start": 297.48,
+      "end": 297.52
+    },
+    {
+      "word": "operator,",
+      "start": 297.52,
+      "end": 297.94
+    },
+    {
+      "word": "complex",
+      "start": 298.9,
+      "end": 299.2
+    },
+    {
+      "word": "impedance,",
+      "start": 299.2,
+      "end": 299.7
+    },
+    {
+      "word": "power",
+      "start": 300.24,
+      "end": 300.36
+    },
+    {
+      "word": "triangles,",
+      "start": 300.36,
+      "end": 300.82
+    },
+    {
+      "word": "admittance",
+      "start": 301.34,
+      "end": 301.84
+    },
+    {
+      "word": "and",
+      "start": 301.84,
+      "end": 302.2
+    },
+    {
+      "word": "resonance.",
+      "start": 302.2,
+      "end": 302.62
+    },
+    {
+      "word": "Nail",
+      "start": 303.58,
+      "end": 304.2
+    },
+    {
+      "word": "these",
+      "start": 304.2,
+      "end": 304.4
+    },
+    {
+      "word": "concepts",
+      "start": 304.4,
+      "end": 304.86
+    },
+    {
+      "word": "once",
+      "start": 304.86,
+      "end": 305.34
+    },
+    {
+      "word": "and",
+      "start": 305.34,
+      "end": 306.0
+    },
+    {
+      "word": "every",
+      "start": 306.0,
+      "end": 306.46
+    },
+    {
+      "word": "single",
+      "start": 306.46,
+      "end": 306.8
+    },
+    {
+      "word": "chapter",
+      "start": 306.8,
+      "end": 307.24
+    },
+    {
+      "word": "from",
+      "start": 307.24,
+      "end": 307.5
+    },
+    {
+      "word": "here",
+      "start": 307.5,
+      "end": 307.8
+    },
+    {
+      "word": "to",
+      "start": 307.8,
+      "end": 307.98
+    },
+    {
+      "word": "6",
+      "start": 307.98,
+      "end": 308.22
+    },
+    {
+      "word": "semester",
+      "start": 308.22,
+      "end": 308.72
+    },
+    {
+      "word": "gets",
+      "start": 308.72,
+      "end": 309.42
+    },
+    {
+      "word": "way",
+      "start": 309.42,
+      "end": 309.82
+    },
+    {
+      "word": "easier.",
+      "start": 309.82,
+      "end": 310.34
+    },
+    {
+      "word": "Next",
+      "start": 311.02,
+      "end": 311.82
+    },
+    {
+      "word": "up,",
+      "start": 311.82,
+      "end": 312.24
+    },
+    {
+      "word": "Unit",
+      "start": 312.54,
+      "end": 312.72
+    },
+    {
+      "word": "3,",
+      "start": 312.72,
+      "end": 313.16
+    },
+    {
+      "word": "Mesh",
+      "start": 313.56,
+      "end": 313.78
+    },
+    {
+      "word": "and",
+      "start": 313.78,
+      "end": 314.06
+    },
+    {
+      "word": "Node",
+      "start": 314.06,
+      "end": 314.32
+    },
+    {
+      "word": "Analysis.",
+      "start": 314.32,
+      "end": 314.82
+    },
+    {
+      "word": "See",
+      "start": 315.38,
+      "end": 315.64
+    },
+    {
+      "word": "you",
+      "start": 315.64,
+      "end": 315.78
+    },
+    {
+      "word": "there.",
+      "start": 315.78,
+      "end": 315.94
+    }
+  ]
+}

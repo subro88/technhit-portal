@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 02: Single-Phase AC Circuits &amp; Resonance · Inkworks Lab</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="description" content="Interactive 3D drafting-sheet learning workbench for Single-Phase AC Circuits, Impedance, Power Factor, Admittance, and Resonance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body data-layout="sheet" data-theme="field-guide">
+  <div class="frame-outer" aria-hidden="true"></div>
+  <div class="frame-inner" aria-hidden="true"></div>
+  <div class="zones zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones zones-bot" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones zones-left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+  <div class="zones zones-right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+
+  <main class="sheet">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="fig-tag" id="fig-tag">Fig. 01</span>
+        <span class="fig-cap" id="fig-cap">Unit 02 · Single-Phase AC Circuits · Interactive Drafting Lab</span>
+      </div>
+
+      <nav class="lesson-tabs" id="lesson-tabs" aria-label="Lesson modules"></nav>
+
+      <div class="topbar-right">
+        <button type="button" class="btn-outline" id="btn-audio-tour" title="Play narrated lecture audio and auto-switch lessons">
+          <span class="dot-live"></span> Audio Tour
+        </button>
+        <button type="button" class="btn-outline" id="btn-quiz" title="Open quick exam quiz">Quiz</button>
+        <button type="button" class="btn-outline" id="btn-layout" title="Switch between Sheet and Figure layout">Figure</button>
+      </div>
+    </header>
+
+    <!-- LEFT COLUMN: HEADLINE + BLOCK A (PHASE & PLAIN-ENGLISH EXPLANATION) -->
+    <aside class="col-left">
+      <div class="headline-wrap">
+        <h1 id="headline">How <em>AC phasors</em> add up</h1>
+        <p class="lede" id="lede"></p>
+      </div>
+
+      <section class="block block-a">
+        <div class="block-head">
+          <span class="block-letter">A</span>
+          <span class="block-label">Step-by-step explanation</span>
+        </div>
+
+        <div class="phase-header">
+          <span class="phase-num" id="phase-num">01</span>
+          <div>
+            <div class="phase-name" id="phase-name">DC Scalar Add</div>
+            <div class="phase-nick" id="phase-nick">"stack"</div>
+          </div>
+        </div>
+        <p class="phase-body" id="phase-text"></p>
+
+        <div class="phase-list" id="phase-list"></div>
+
+        <div class="why-box">
+          <div class="why-title">Intuition Check</div>
+          <div class="why-text" id="why-text"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER: 3D INKWORKS STAGE + BALLOON CALLOUTS -->
+    <section class="stage-wrap" id="stage-wrap">
+      <div class="figure-status" id="figure-status">
+        <span id="status-line">Interactive · drag to orbit</span>
+        <span class="phase-chip" id="phase-chip">Phase 01</span>
+      </div>
+      <canvas id="gl" aria-label="Interactive 3D AC circuit drafting diagram"></canvas>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="callouts" id="callouts"></div>
+      <div class="stage-caption" id="stage-caption">Drag to orbit · Scroll to zoom · Press Space to play or pause</div>
+      <div class="audio-caption" id="audio-caption" hidden></div>
+    </section>
+
+    <!-- RIGHT COLUMN: BLOCK B (LIVE INSTRUMENTS, R/L/C/f SLIDERS, TRANSPORT, TITLE BLOCK) -->
+    <aside class="col-right">
+      <section class="block block-b">
+        <div class="block-head">
+          <span class="block-letter">B</span>
+          <span class="block-label">Live calculator &amp; controls</span>
+        </div>
+
+        <!-- Analog Meter Gauge -->
+        <div class="gauge-wrap">
+          <svg id="gauge-svg" viewBox="0 0 220 116" aria-label="Live electrical meter"></svg>
+          <div class="gauge-readout">
+            <span class="gauge-val" id="gauge-val">1.00</span>
+            <span class="gauge-unit" id="gauge-unit">cos φ</span>
+          </div>
+          <div class="gauge-label" id="gauge-label">Power Factor</div>
+        </div>
+
+        <!-- Live Worked Readouts -->
+        <div class="readouts" id="readouts"></div>
+
+        <!-- Interactive Circuit Sliders -->
+        <div class="sliders">
+          <div class="slider-row">
+            <div class="slider-meta"><label for="sl-freq">Frequency (f)</label><span id="val-freq">50.0 Hz</span></div>
+            <input id="sl-freq" type="range" min="15" max="110" step="0.5" value="50">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="sl-r">Resistance (R)</label><span id="val-r">10 Ω</span></div>
+            <input id="sl-r" type="range" min="2" max="40" step="1" value="10">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="sl-l">Inductance (L)</label><span id="val-l">100 mH</span></div>
+            <input id="sl-l" type="range" min="20" max="240" step="5" value="100">
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="sl-c">Capacitance (C)</label><span id="val-c">100 µF</span></div>
+            <input id="sl-c" type="range" min="20" max="240" step="5" value="100">
+          </div>
+          <div class="slider-actions">
+            <button type="button" class="mini-btn" id="btn-snap-res">Snap to fᵣ</button>
+            <button type="button" class="mini-btn" id="btn-reset-rlc">Reset 50Hz Mains</button>
+          </div>
+        </div>
+
+        <!-- Speed & Layer Controls -->
+        <div class="control-row">
+          <span class="ctrl-label">Speed</span>
+          <div class="seg" id="speed-seg">
+            <button type="button" data-speed="4">¼×</button>
+            <button type="button" data-speed="2">½×</button>
+            <button type="button" data-speed="1" class="on">1×</button>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="chk-labels" checked> Labels</label>
+          <label><input type="checkbox" id="chk-orbit"> Auto-orbit</label>
+        </div>
+
+        <!-- Transport -->
+        <div class="transport">
+          <button type="button" class="t-btn" id="btn-prev" title="Previous phase (Left arrow)" aria-label="Previous phase">&lsaquo;</button>
+          <button type="button" class="t-btn play" id="btn-play" title="Play or pause (Space)" aria-label="Play or pause">❚❚</button>
+          <button type="button" class="t-btn" id="btn-next" title="Next phase (Right arrow)" aria-label="Next phase">&rsaquo;</button>
+        </div>
+
+        <!-- Drafting Title Block -->
+        <div class="title-block">
+          <div class="tb-top">
+            <img src="assets/logo.png" alt="Tech Blog Tutorial" class="tb-logo">
+            <div>
+              <div class="tb-brand">Tech Blog Tutorial</div>
+              <div class="tb-sub">UNIT 02 · 15 MARKS EXAM LAB</div>
+            </div>
+          </div>
+          <div class="tb-grid">
+            <div><span>DWG</span><strong>AC-U02-INK</strong></div>
+            <div><span>MAINS</span><strong>230V / 50Hz</strong></div>
+            <div><span>SCALE</span><strong>LIVE 3D</strong></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- BOTTOM: BLOCK C (SCRUBBABLE CYCLE / RESONANCE CHART) -->
+    <section class="block block-c">
+      <div class="block-head">
+        <span class="block-letter">C</span>
+        <span class="block-label" id="chart-label">Interactive cycle &amp; frequency chart (click or drag to scrub)</span>
+        <span class="chart-key" id="chart-key"></span>
+      </div>
+      <canvas id="chart-canvas" aria-label="Scrubbable engineering curve"></canvas>
+    </section>
+  </main>
+
+  <!-- AUDIO TOUR DOCK (shown when active) -->
+  <div class="audio-dock" id="audio-dock" hidden>
+    <audio id="lecture-audio" src="assets/lecture.mp3" preload="metadata"></audio>
+    <button type="button" class="mini-btn on" id="audio-toggle">Pause</button>
+    <div class="audio-track">
+      <span id="audio-time">00:00 / 05:16</span>
+      <input type="range" id="audio-seek" min="0" max="316.15" step="0.1" value="0">
+    </div>
+    <button type="button" class="mini-btn" id="audio-close">Close</button>
+  </div>
+
+  <!-- QUICK EXAM QUIZ MODAL -->
+  <div class="quiz-backdrop" id="quiz-modal" hidden>
+    <div class="quiz-sheet" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+      <div class="quiz-head">
+        <div>
+          <span class="fig-tag">Quiz</span>
+          <h2 id="quiz-title">Test Yourself: Unit 02</h2>
+        </div>
+        <button type="button" class="btn-outline" id="quiz-close">Close</button>
+      </div>
+      <p class="quiz-sub" id="quiz-lesson-label"></p>
+      <div id="quiz-body"></div>
+      <div class="quiz-foot">
+        <span id="quiz-score">Score: 0 / 0</span>
+        <button type="button" class="btn-outline" id="quiz-next">Next Question</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

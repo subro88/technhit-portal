@@ -104,6 +104,20 @@ const TRACKS: Track[] = [
     href: "/software-engineering",
     accentColor: "text-cyber-cyan",
   },
+  {
+    id: "engineering",
+    category: "ENGINEERING",
+    tag: "07 / ENGINEERING",
+    title: "ENGINEERING (ELECTRICAL & CORE)",
+    desc: "Core engineering disciplines starting with Electrical Engineering — AC circuits, phasor analysis, resonance, power factor, and interactive 3D Inkworks drafting labs.",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+    complexity: "85%",
+    duration: "SELF-PACED",
+    hardware: "3D INTERACTIVE LAB",
+    level: "DIPLOMA / B.TECH",
+    href: "/engineering",
+    accentColor: "text-cyber-emerald",
+  },
 ];
 
 export function TrackGrid() {
@@ -166,6 +180,12 @@ export function TrackGrid() {
                 className={`goal-pill ${activeFilter === "stem" ? "active" : ""}`}
               >
                 10+2 STEM Math
+              </button>
+              <button
+                onClick={() => setActiveFilter("engineering")}
+                className={`goal-pill ${activeFilter === "engineering" ? "active" : ""}`}
+              >
+                Engineering
               </button>
             </div>
           </div>

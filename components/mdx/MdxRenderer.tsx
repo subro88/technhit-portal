@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import katex from "katex";
 import TerminalBlock from "@/components/mdx/TerminalBlock";
 import YouTubeEmbed from "@/components/mdx/YouTubeEmbed";
 import ConfigDiff from "@/components/mdx/ConfigDiff";
@@ -13,6 +14,7 @@ import RiemannSumVisualizer from "@/components/math/RiemannSumVisualizer";
 import EpsilonDeltaExplorer from "@/components/math/EpsilonDeltaExplorer";
 import ProofStepThrough from "@/components/math/ProofStepThrough";
 import WorkedExampleCard from "@/components/math/WorkedExampleCard";
+import AcCircuitsLabEmbed from "@/components/visual-lab/AcCircuitsLabEmbed";
 import Callout from "@/components/mdx/Callout";
 import CodeTabs from "@/components/mdx/CodeTabs";
 import Steps, { Step } from "@/components/mdx/Steps";
@@ -38,7 +40,7 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
   };
 
   return (
-    <div className="my-6 rounded-xl bg-[#07090e] border border-cyber-border shadow-2xl overflow-hidden font-mono text-xs">
+    <div className="preserve-dark my-6 rounded-xl bg-[#07090e] border border-cyber-border shadow-2xl overflow-hidden font-mono text-xs">
       <div className="px-4 py-2 bg-[#0d1117] border-b border-cyber-border/80 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5">
@@ -215,7 +217,7 @@ function parseInline(text: string): React.ReactNode {
       tokens.push(
         <code
           key={`code-${keyIdx++}`}
-          className="px-1.5 py-0.5 rounded bg-cyber-800 text-cyber-cyan font-mono text-[13px] border border-cyber-border/60"
+          className="px-1.5 py-0.5 rounded bg-[var(--paper-warm,#161b22)] text-[var(--ink,#00F5D4)] font-mono text-[0.88em] border border-[var(--ink-trace,rgba(255,255,255,0.12))]"
         >
           {codeMatch[1]}
         </code>
@@ -224,11 +226,34 @@ function parseInline(text: string): React.ReactNode {
       continue;
     }
 
+    // 5b. Inline KaTeX Math: $expr$ (skip escaped \$)
+    const mathMatch = remaining.match(/^\$([^$\n]+?)\$/);
+    if (mathMatch) {
+      let rendered = mathMatch[1];
+      try {
+        rendered = katex.renderToString(mathMatch[1], {
+          displayMode: false,
+          throwOnError: false,
+        });
+      } catch {
+        // leave plain fallback
+      }
+      tokens.push(
+        <span
+          key={`math-${keyIdx++}`}
+          className="inline-katex align-baseline text-[var(--ink,#f4f4f5)]"
+          dangerouslySetInnerHTML={{ __html: rendered }}
+        />
+      );
+      remaining = remaining.slice(mathMatch[0].length);
+      continue;
+    }
+
     // 6. Bold: **text**
     const boldMatch = remaining.match(/^\*\*([^*]+)\*\*/);
     if (boldMatch) {
       tokens.push(
-        <strong key={`bold-${keyIdx++}`} className="font-semibold text-zinc-100">
+        <strong key={`bold-${keyIdx++}`} className="font-semibold text-[var(--ink,#f4f4f5)]">
           {parseInline(boldMatch[1])}
         </strong>
       );
@@ -240,7 +265,7 @@ function parseInline(text: string): React.ReactNode {
     const italicMatch = remaining.match(/^\*([^*]+)\*/);
     if (italicMatch) {
       tokens.push(
-        <em key={`italic-${keyIdx++}`} className="italic text-zinc-300">
+        <em key={`italic-${keyIdx++}`} className="italic text-[var(--ink-2,#d4d4d8)]">
           {parseInline(italicMatch[1])}
         </em>
       );
@@ -249,7 +274,7 @@ function parseInline(text: string): React.ReactNode {
     }
 
     // 8. Regular plain text chunk up to next special char
-    const nextSpecial = remaining.search(/[!\[`<*]/);
+    const nextSpecial = remaining.search(/[!\[`<*$]/);
     if (nextSpecial === -1) {
       tokens.push(remaining);
       break;
@@ -340,6 +365,9 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
         if (trimmed.includes("<DerivativePlotter")) return <DerivativePlotter key={idx} />;
         if (trimmed.includes("<RiemannSumVisualizer")) return <RiemannSumVisualizer key={idx} />;
         if (trimmed.includes("<EpsilonDeltaExplorer")) return <EpsilonDeltaExplorer key={idx} />;
+        if (trimmed.includes("<AcCircuitsLabEmbed")) {
+          return <AcCircuitsLabEmbed key={idx} initialLayout="figure" heightClass="h-[520px]" showArticleLink={false} />;
+        }
         const proofMatch = trimmed.match(/<ProofStepThrough(?:\s+title="([^"]+)")?\s*\/>/);
         if (proofMatch) return <ProofStepThrough key={idx} title={proofMatch[1]} />;
 
@@ -379,7 +407,7 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
         if (infoMatch) {
           return (
             <InfoBox key={idx} title={infoMatch[1] || "Notice"} type={(infoMatch[2] as any) || "note"}>
-              {infoMatch[3]?.trim()}
+              {parseInline(infoMatch[3]?.trim())}
             </InfoBox>
           );
         }
@@ -590,7 +618,7 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
                 <AlertIcon className="w-4 h-4 shrink-0" />
                 <span>{alertTitle}</span>
               </div>
-              <div className="text-sm text-zinc-300 leading-relaxed font-sans space-y-2">
+              <div className="text-sm text-[var(--ink-2,#d4d4d8)] leading-relaxed space-y-2">
                 {lines.map((l, lIdx) => (
                   <p key={lIdx}>{parseInline(l)}</p>
                 ))}
@@ -599,10 +627,64 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
           );
         }
 
+        // 9b. Markdown Tables: | col | col |
+        const tableLines = trimmed.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (
+          tableLines.length >= 2 &&
+          tableLines[0].startsWith("|") &&
+          tableLines[0].endsWith("|") &&
+          /^\|[\s:\-|]+\|$/.test(tableLines[1])
+        ) {
+          const splitRow = (line: string) =>
+            line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+          const headers = splitRow(tableLines[0]);
+          const rows = tableLines.slice(2).map(splitRow);
+          return (
+            <div
+              key={idx}
+              className="my-6 overflow-x-auto rounded-lg border border-[var(--ink-faint,#1f2937)] bg-[var(--paper-white,#0d1117)]"
+            >
+              <table className="w-full text-left border-collapse text-sm sm:text-[15px]">
+                <thead>
+                  <tr className="bg-[var(--paper-warm,#161b22)] border-b border-[var(--ink-faint,#374151)]">
+                    {headers.map((h, hIdx) => (
+                      <th
+                        key={hIdx}
+                        className="px-4 py-3 font-grotesk font-semibold text-xs uppercase tracking-wider text-[var(--ink,#f4f4f5)]"
+                      >
+                        {parseInline(h)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--ink-trace,rgba(255,255,255,0.08))]">
+                  {rows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className="hover:bg-[var(--paper-light,rgba(255,255,255,0.03))] transition-colors"
+                    >
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`px-4 py-3 text-[var(--ink-2,#d4d4d8)] ${
+                            cIdx === 0 ? "font-semibold text-[var(--ink,#f4f4f5)]" : ""
+                          }`}
+                        >
+                          {parseInline(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
         // 10. Headings: #, ##, ###, ####
         if (trimmed.startsWith("# ")) {
           return (
-            <h1 key={idx} className="text-2xl sm:text-3xl font-bold font-mono text-zinc-100 tracking-tight pt-6 pb-2 border-b border-cyber-border">
+            <h1 key={idx} className="text-2xl sm:text-3xl font-bold font-grotesk text-[var(--ink,#f4f4f5)] tracking-tight pt-6 pb-2 border-b border-[var(--ink-faint,#1f2937)]">
               {parseInline(trimmed.replace("# ", ""))}
             </h1>
           );
@@ -615,7 +697,7 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "");
           return (
-            <h2 id={cleanId} key={idx} className="scroll-mt-24 text-xl sm:text-2xl font-semibold font-mono text-zinc-100 tracking-tight pt-8 pb-2">
+            <h2 id={cleanId} key={idx} className="scroll-mt-32 text-xl sm:text-2xl font-bold font-grotesk text-[var(--ink,#f4f4f5)] tracking-tight pt-8 pb-2">
               {parseInline(rawText)}
             </h2>
           );
@@ -627,14 +709,14 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "");
           return (
-            <h3 id={cleanId} key={idx} className="scroll-mt-24 text-lg sm:text-xl font-medium font-mono text-cyber-cyan tracking-tight pt-5">
+            <h3 id={cleanId} key={idx} className="scroll-mt-32 text-lg sm:text-xl font-semibold font-grotesk text-[var(--orange,#00F5D4)] tracking-tight pt-6">
               {parseInline(rawText)}
             </h3>
           );
         }
         if (trimmed.startsWith("#### ")) {
           return (
-            <h4 key={idx} className="text-base sm:text-lg font-medium font-mono text-zinc-200 pt-3">
+            <h4 key={idx} className="text-base sm:text-lg font-semibold font-grotesk text-[var(--ink,#e4e4e7)] pt-3">
               {parseInline(trimmed.replace("#### ", ""))}
             </h4>
           );
@@ -645,12 +727,12 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
         const isBulletList = listLines.every((line) => line.trim().startsWith("- ") || line.trim().startsWith("* "));
         if (isBulletList) {
           return (
-            <ul key={idx} className="my-4 space-y-2 pl-2">
+            <ul key={idx} className="my-4 space-y-2.5 pl-1">
               {listLines.map((line, lIdx) => {
                 const itemText = line.trim().replace(/^[-*]\s+/, "");
                 return (
-                  <li key={lIdx} className="flex items-start gap-2.5 text-zinc-300 font-sans text-sm sm:text-base leading-relaxed">
-                    <span className="text-cyber-cyan font-mono font-bold select-none shrink-0 mt-0.5">›</span>
+                  <li key={lIdx} className="flex items-start gap-2.5 text-[var(--ink-2,#d4d4d8)] text-base leading-relaxed">
+                    <span className="text-[var(--orange,#00F5D4)] font-mono font-bold select-none shrink-0 mt-0.5">›</span>
                     <div>{parseInline(itemText)}</div>
                   </li>
                 );
@@ -663,12 +745,12 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
         const isNumList = listLines.every((line) => /^\d+\.\s+/.test(line.trim()));
         if (isNumList) {
           return (
-            <ol key={idx} className="my-4 space-y-2 pl-2">
+            <ol key={idx} className="my-4 space-y-2.5 pl-1">
               {listLines.map((line, lIdx) => {
                 const itemText = line.trim().replace(/^\d+\.\s+/, "");
                 return (
-                  <li key={lIdx} className="flex items-start gap-2.5 text-zinc-300 font-sans text-sm sm:text-base leading-relaxed">
-                    <span className="text-amber-400 font-mono text-xs font-bold select-none shrink-0 mt-1">
+                  <li key={lIdx} className="flex items-start gap-2.5 text-[var(--ink-2,#d4d4d8)] text-base leading-relaxed">
+                    <span className="text-[var(--orange,#f59e0b)] font-mono text-xs font-bold select-none shrink-0 mt-1.5">
                       [{String(lIdx + 1).padStart(2, "0")}]
                     </span>
                     <div>{parseInline(itemText)}</div>
@@ -689,7 +771,7 @@ export default function MdxRenderer({ content }: MdxRendererProps) {
 
         // 14. Standard Paragraph with inline formatting
         return (
-          <p key={idx} className="text-base sm:text-[16px] text-zinc-300 leading-relaxed font-sans my-3">
+          <p key={idx} className="text-base sm:text-[17px] text-[var(--ink-2,#d4d4d8)] leading-[1.7] my-3">
             {parseInline(trimmed)}
           </p>
         );

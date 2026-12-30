@@ -1,9 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { Compass, Sparkles, Send, ArrowRight, Activity } from "lucide-react";
+import { Compass, Sparkles, Send, ArrowRight, Zap } from "lucide-react";
 import WaveMatrixVisualizer from "@/components/visual-lab/WaveMatrixVisualizer";
 import PacketRoutingDiagram from "@/components/visual-lab/PacketRoutingDiagram";
 import VectorFieldVisualizer from "@/components/visual-lab/VectorFieldVisualizer";
+import AcCircuitsLabEmbed from "@/components/visual-lab/AcCircuitsLabEmbed";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -85,6 +86,24 @@ export default function VisualLabPage() {
           </Link>
         </div>
         <VectorFieldVisualizer />
+      </section>
+
+      {/* Lab 4: Single-Phase AC Circuits & Resonance (Inkworks 3D) */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-bold font-mono text-zinc-100 flex items-center gap-2">
+            <Zap className="w-5 h-5 text-cyber-emerald" />
+            <span>Lab 04: Single-Phase AC Circuits &amp; Resonance (Inkworks 3D)</span>
+          </h2>
+          <Link
+            href="/visual-lab/ac-circuits-resonance"
+            className="text-xs font-mono text-cyber-emerald hover:underline flex items-center gap-1"
+          >
+            <span>STANDALONE LAB</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <AcCircuitsLabEmbed initialLayout="figure" heightClass="h-[620px]" />
       </section>
     </div>
   );

@@ -29,7 +29,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const saved = localStorage.getItem("technhit-theme") as SiteTheme | null;
     const isMathRoute =
       pathname.startsWith("/stem-10-plus-2") ||
-      pathname.startsWith("/visual-lab");
+      pathname.startsWith("/visual-lab") ||
+      pathname.startsWith("/engineering");
 
     if (!isMathRoute) {
       setThemeState("cyber");

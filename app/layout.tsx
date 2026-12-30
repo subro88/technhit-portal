@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import Link from "next/link";
-import { Server, Terminal, Cpu, BookOpen, Compass, Youtube, Shield, Code2 } from "lucide-react";
+import { Server, Terminal, Cpu, BookOpen, Compass, Youtube, Shield, Code2, Zap, ChevronDown } from "lucide-react";
 import { TuxGearLogo } from "@/components/brand/TuxGearLogo";
 import { ThemeProvider } from "@/components/theme/ThemeContext";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
@@ -96,7 +96,7 @@ export default function RootLayout({
         <div className="grain" />
 
         {/* Top Industrial Navigation Bar */}
-        <header className="sticky top-0 z-50 backdrop-blur-md bg-black/85 border-b border-white/10 shadow-xl">
+        <header className="site-header sticky top-0 z-50 backdrop-blur-md bg-black/85 border-b border-white/10 shadow-xl transition-colors duration-200">
           <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="group">
@@ -104,7 +104,7 @@ export default function RootLayout({
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-8 font-heading text-xs tracking-[0.18em] uppercase">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-6 font-heading text-xs tracking-[0.16em] uppercase">
               <Link
                 href="/linux-server-admin"
                 className="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2"
@@ -140,6 +140,33 @@ export default function RootLayout({
                 <BookOpen className="w-3.5 h-3.5 text-amber-400" />
                 <span>10+2 STEM</span>
               </Link>
+              <div className="relative group">
+                <Link
+                  href="/engineering"
+                  className="text-zinc-300 hover:text-cyber-emerald transition-colors flex items-center gap-1.5 py-2"
+                >
+                  <Zap className="w-3.5 h-3.5 text-cyber-emerald" />
+                  <span>Engineering</span>
+                  <ChevronDown className="w-3 h-3 opacity-70 transition-transform group-hover:rotate-180" />
+                </Link>
+                <div className="absolute left-0 top-full pt-1 w-56 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity z-50">
+                  <div className="site-nav-dropdown bg-zinc-950/95 backdrop-blur-md border border-zinc-800 shadow-2xl py-2">
+                    <Link
+                      href="/engineering"
+                      className="block px-4 py-2 text-[11px] text-zinc-300 hover:bg-zinc-900 hover:text-amber-400 transition-colors"
+                    >
+                      All Engineering Tracks
+                    </Link>
+                    <Link
+                      href="/engineering/electrical"
+                      className="flex items-center justify-between px-4 py-2 text-[11px] text-zinc-200 hover:bg-zinc-900 hover:text-cyber-emerald transition-colors"
+                    >
+                      <span>Electrical</span>
+                      <span className="font-mono text-[9px] text-cyber-emerald">LIVE</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
               <Link
                 href="/visual-lab"
                 className="text-zinc-300 hover:text-cyber-cyan transition-colors flex items-center gap-2"
@@ -160,14 +187,14 @@ export default function RootLayout({
             <div className="flex items-center gap-4">
               <ThemeSwitcher />
 
-              <div className="hidden md:flex items-center gap-2 font-mono text-[11px] text-zinc-400 bg-zinc-900/80 px-3 py-1.5 rounded border border-zinc-800">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="site-status-pill hidden md:flex items-center gap-2 font-mono text-[11px] text-zinc-400 bg-zinc-900/80 px-3 py-1.5 rounded border border-zinc-800">
+                <span className="site-status-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="tracking-wider">CLUSTER: ONLINE</span>
               </div>
 
               <Link
                 href="/admin"
-                className="font-heading text-xs tracking-[0.2em] uppercase text-black bg-amber-400 hover:bg-amber-300 px-4 py-2.5 transition-colors shadow-sm flex items-center gap-2 font-bold"
+                className="site-studio-btn font-heading text-xs tracking-[0.2em] uppercase text-black bg-amber-400 hover:bg-amber-300 px-4 py-2.5 transition-colors shadow-sm flex items-center gap-2 font-bold min-h-[40px]"
               >
                 <Shield className="w-3.5 h-3.5" />
                 <span>STUDIO</span>
@@ -182,7 +209,7 @@ export default function RootLayout({
         </main>
 
         {/* Global Industrial Footer */}
-        <footer className="border-t border-zinc-900 bg-black py-16 relative overflow-hidden">
+        <footer className="site-footer border-t border-zinc-900 bg-black py-16 relative overflow-hidden transition-colors duration-200">
           <div className="max-w-[1600px] mx-auto px-6 lg:px-10">
             {/* Watermark in background */}
             <div className="font-display text-[16vw] md:text-[13vw] leading-none text-stroke opacity-15 absolute bottom-0 left-0 right-0 text-center pointer-events-none select-none">
@@ -225,6 +252,8 @@ export default function RootLayout({
                   <li><Link href="/software-engineering" className="hover:text-zinc-100 transition-colors">Software & Web</Link></li>
                   <li><Link href="/local-ai-inference" className="hover:text-zinc-100 transition-colors">Local AI</Link></li>
                   <li><Link href="/stem-10-plus-2" className="hover:text-zinc-100 transition-colors">10+2 STEM</Link></li>
+                  <li><Link href="/engineering" className="hover:text-zinc-100 transition-colors">Engineering</Link></li>
+                  <li><Link href="/engineering/electrical" className="hover:text-zinc-100 transition-colors">Electrical Engineering</Link></li>
                 </ul>
               </div>
 

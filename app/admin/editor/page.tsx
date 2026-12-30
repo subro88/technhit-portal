@@ -195,6 +195,7 @@ Run the containerized inference cluster daemon with automated restart policies:
                 <option value="clustering-virtualization">Clustering & Virtualization</option>
                 <option value="local-ai-inference">Local AI Compute</option>
                 <option value="stem-10-plus-2">10+2 Math & STEM Lab</option>
+                <option value="engineering/electrical">Engineering · Electrical</option>
                 <option value="video-companions">YouTube Companions</option>
               </select>
             </div>

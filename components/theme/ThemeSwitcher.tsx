@@ -11,7 +11,8 @@ export function ThemeSwitcher() {
 
   const isMathRoute =
     pathname.startsWith("/stem-10-plus-2") ||
-    pathname.startsWith("/visual-lab");
+    pathname.startsWith("/visual-lab") ||
+    pathname.startsWith("/engineering");
 
   // Keep header clean on standard Linux/homelab cluster pages
   if (!isMathRoute) return null;

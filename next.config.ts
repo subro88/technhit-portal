@@ -51,6 +51,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "three", "@react-three/drei"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/stem-10-plus-2/single-phase-ac-circuits-and-resonance",
+        destination: "/engineering/electrical/single-phase-ac-circuits-and-resonance",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

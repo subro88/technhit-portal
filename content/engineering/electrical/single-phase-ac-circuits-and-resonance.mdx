@@ -1,0 +1,80 @@
+---
+title: "UNIT 02: Single-Phase AC Circuits & Resonance (Interactive 3D Lab)"
+date: "2026-12-30"
+category: "engineering/electrical"
+status: "Published"
+summary: "Hands-on Inkworks 3D simulation guide covering DC vs. AC phasors, the j-operator, Series RLC impedance triangles, the Power Factor cold drink analogy, Parallel Admittance Y, and Series vs. Parallel Resonance (15 Marks Exam Guide)."
+---
+
+In DC circuits, adding voltages is simple: `2V + 3V = 5V`. In single-phase AC circuits, waves peak at different moments in time, so plain arithmetic breaks down. This interactive guide walks through every core concept from **Unit 02 (15 Marks)** using live 3D phasors, triangles, resonance curves, and a narrated **Guided Audio Tour**.
+
+<AcCircuitsLabEmbed />
+
+<InfoBox title="How to Study This Unit" type="tip">
+Preview the 3D diagram right here, switch to the **3D Lab** tab above for the full drafting workbench (5 lessons, `f / R / L / C` sliders, **Snap to fᵣ**, Audio Tour), and open **Exam Practice** for 4 worked Indian 50 Hz numericals, 8 exam MCQs, and a printable Formula Cheat-Sheet.
+</InfoBox>
+
+### 1. The j-Operator & Complex Impedance
+
+Instead of memorizing $j = \sqrt{-1}$ as an abstract symbol, picture a simple physical turn on the complex plane: **multiplying any phasor by $j$ rotates it $+90^\circ$ counter-clockwise**. Doing it twice rotates $180^\circ$, which lands straight on $-1$ ($j^2 = -1$).
+
+<MathFormulaBlock formula="Z = R + j(X_L - X_C) \quad \text{(Rectangular)} \qquad Z = |Z|\angle\theta \quad \text{(Polar)}" label="Complex Impedance Forms" />
+
+- **Rectangular form ($R + jX$):** easiest for adding or subtracting impedances.
+- **Polar form ($|Z|\angle\theta$):** easiest for multiplying or dividing voltages, currents, and impedances, where $\theta = \tan^{-1}(X/R)$.
+
+### 2. Series R-L, R-C & R-L-C Circuits
+
+Every component in a series loop carries the exact same current $I$, making $I$ the horizontal reference phasor:
+
+- **Series RL (Lagging PF):** The inductor $L$ fights changes in current, tilting voltage upward ($+\theta$). Current lags behind voltage.
+- **Series RC (Leading PF):** The capacitor $C$ pushes current ahead, tilting voltage downward ($-\theta$). Current leads voltage.
+- **Series RLC Tug-of-War:** Inductive reactance $X_L = \omega L$ pulls up while capacitive reactance $X_C = \frac{1}{\omega C}$ pulls down. Dividing every voltage arrow by $I$ morphs the voltage triangle directly into the impedance triangle.
+
+<MathFormulaBlock formula="Z = \sqrt{R^2 + (X_L - X_C)^2}, \qquad X_L = 2\pi f L, \qquad X_C = \frac{1}{2\pi f C}" label="Series RLC Impedance" />
+
+### 3. Power Triangle & The Cold Drink Analogy
+
+Scaling the impedance triangle up gives the three types of AC power every electrical engineer manages:
+
+- **Active Power ($P$, kW):** the liquid at the bottom of the glass. This is the real useful work that turns motors and lights rooms ($P = VI\cos\phi$).
+- **Reactive Power ($Q$, kVAR):** the fizzy foam on top. Energy bouncing back and forth between $L$ and $C$ without doing permanent work ($Q = VI\sin\phi$).
+- **Apparent Power ($S$, kVA):** the entire glass height. Your transformer and cables must carry this total vector load ($S = \sqrt{P^2 + Q^2}$).
+
+<MathFormulaBlock formula="S^2 = P^2 + Q^2, \qquad \cos\phi = \frac{P}{S} = \frac{R}{Z}" label="Power Triangle & Power Factor" />
+
+### 4. Parallel Circuits, Admittance & Susceptance
+
+When $R$, $L$, and $C$ connect across shared top and bottom busbars, every branch sees the exact same supply voltage $V$. Adding impedance fractions gets messy fast, so engineers flip $Z$ upside down into **Admittance $Y$** (measured in **Siemens [S]**):
+
+<MathFormulaBlock formula="Y = \frac{1}{Z} = G + j(B_C - B_L), \qquad I = V \cdot Y" label="Parallel Admittance & Total Current" />
+
+Here $G = 1/R$ is conductance (horizontal), and $B_C - B_L$ is net susceptance (vertical). Notice how the sign flips relative to series reactance!
+
+### 5. Series vs. Parallel Resonance (Exam Cheat Sheet)
+
+At the resonant frequency $f_r$, inductive and capacitive reactances cancel completely ($X_L = X_C$), locking both series and parallel circuits to **unity power factor ($\cos\phi = 1$)**.
+
+<MathFormulaBlock formula="f_r = \frac{1}{2\pi\sqrt{LC}}, \qquad BW = f_2 - f_1 = \frac{f_r}{Q}, \qquad Q = \frac{1}{R}\sqrt{\frac{L}{C}}" label="Resonance, Bandwidth & Quality Factor" />
+
+| Parameter | Series RLC (Acceptor) | Parallel Tank (Rejector) |
+| --- | --- | --- |
+| Impedance at $f_r$ | Minimum ($Z = R$) | Maximum ($Z_{max} = L / CR$) |
+| Line Current at $f_r$ | Maximum ($I = V / R$) | Minimum ($I = V / Z_{max}$) |
+| Half-Power Points | $0.707\,I_{max}$ at $f_1, f_2$ | Sharp tank selectivity |
+| Power Factor | $\cos\phi = 1$ (Unity) | $\cos\phi = 1$ (Unity) |
+
+### 6. Worked Indian-Mains Numerical Check (`230 V / 50 Hz`)
+
+Try these exact default values inside the 3D lab above: $R = 10\,\Omega$, $L = 100\,\text{mH}$, $C = 100\,\mu\text{F}$, $V = 230\,\text{V}$ RMS:
+
+- Resonant frequency: $f_r \approx 50.33\,\text{Hz}$ (right on Indian 50 Hz mains!)
+- Quality factor: $Q = \frac{1}{10}\sqrt{\frac{0.1}{0.0001}} \approx 3.16$
+- Bandwidth: $BW = \frac{50.33}{3.16} \approx 15.92\,\text{Hz}$
+- At $50\,\text{Hz}$: $|Z| \approx 10.01\,\Omega$, $I \approx 22.98\,\text{A}$, $Y \approx 100.0\,\text{mS}$
+
+Verify those numbers yourself in Python:
+
+<TerminalBlock command="python3 -c 'import math; R,L,C,f,V=10,0.1,1e-4,50,230; XL=2*math.pi*f*L; XC=1/(2*math.pi*f*C); fr=1/(2*math.pi*math.sqrt(L*C)); Q=(1/R)*math.sqrt(L/C); Z=math.hypot(R,XL-XC); print(f\"fr={fr:.2f}Hz Q={Q:.2f} BW={fr/Q:.2f}Hz Z={Z:.2f}Ohm I={V/Z:.2f}A\")'" title="Verify Unit 02 Worked Example" os="Python 3" />
+
+> **Video Walkthrough:** Embed your YouTube URL in the frontmatter field `youtubeId` anytime to display the companion 16:9 video alongside this guide. Next up in **Unit 03**: Mesh and Node Analysis.

@@ -23,7 +23,7 @@ export default function TerminalBlock({
   };
 
   return (
-    <div className="my-5 rounded-xl bg-cyber-950 border border-cyber-border overflow-hidden shadow-xl font-mono text-xs">
+    <div className="preserve-dark my-5 rounded-xl bg-cyber-950 border border-cyber-border overflow-hidden shadow-xl font-mono text-xs">
       {/* Terminal Titlebar */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-cyber-900 border-b border-cyber-border">
         <div className="flex items-center gap-2">
