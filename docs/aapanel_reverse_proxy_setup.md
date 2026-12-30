@@ -16,6 +16,7 @@
 [ aaPanel Nginx (Port 80/443 with Let's Encrypt SSL) ]
    ├── /_next/static/   ───> Cached for 365 Days (Immutable)
    ├── /uploads/        ───> Cached for 30 Days
+   ├── /labs/           ───> Cached for 1 Hour (Revalidates Daily)
    ├── /images/         ───> Cached for 7 Days
    ├── /admin & /api    ───> Direct Pass (No Cache + Rate Limiting)
    └── /                ───> Reverse Proxy (http://127.0.0.1:3015)
@@ -103,10 +104,10 @@ To ensure maximum performance and offload Next.js from serving static files repe
    ```
    /www/wwwroot/technhit.in/nginx/aapanel-technhit.conf
    ```
-3. Specifically ensure this static block is present before the general `location /`:
+3. Ensure these `^~` prefix proxy blocks are present before `location /`, and **REMOVE** aaPanel's two default regex static handlers (`location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$` and `location ~ .*\.(js|css)?$`). Otherwise Nginx intercepts Next.js `public/` files (`/labs/`, `/images/`, root `*.png`), fails to find them in `/www/wwwroot/technhit.in`, and returns `404 text/html` (triggering strict MIME errors in browsers):
    ```nginx
    # Next.js Static Chunks (1-Year Immutable Caching)
-   location /_next/static/ {
+   location ^~ /_next/ {
        proxy_pass http://127.0.0.1:3015;
        proxy_http_version 1.1;
        proxy_set_header Connection "";
@@ -116,7 +117,7 @@ To ensure maximum performance and offload Next.js from serving static files repe
    }
 
    # Media Uploads (30-Day Cache)
-   location /uploads/ {
+   location ^~ /uploads/ {
        proxy_pass http://127.0.0.1:3015;
        proxy_http_version 1.1;
        proxy_set_header Connection "";
@@ -124,8 +125,35 @@ To ensure maximum performance and offload Next.js from serving static files repe
        add_header Cache-Control "public, max-age=2592000";
        access_log off;
    }
+
+   # Interactive Labs (Short revalidating cache; unhashed JS/CSS/assets)
+   location ^~ /labs/ {
+       proxy_pass http://127.0.0.1:3015;
+       proxy_http_version 1.1;
+       proxy_set_header Connection "";
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       add_header Cache-Control "public, max-age=3600, stale-while-revalidate=86400";
+       access_log off;
+   }
+
+   # Brand & Diagram Images (7-Day Cache)
+   location ^~ /images/ {
+       proxy_pass http://127.0.0.1:3015;
+       proxy_http_version 1.1;
+       proxy_set_header Connection "";
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       expires 7d;
+       add_header Cache-Control "public, max-age=604800, stale-while-revalidate=86400";
+       access_log off;
+   }
    ```
-4. Click **Save**. aaPanel will automatically test and reload Nginx.
+4. Click **Save** (or reload via SSH: `nginx -t && nginx -s reload`).
 
 ---
 
@@ -133,9 +161,16 @@ To ensure maximum performance and offload Next.js from serving static files repe
 
 1. Visit `https://technhit.in` in your browser:
    - Verify the dark industrial shell, Tux Gear logo, and 3D server rack render smoothly.
-2. Visit `https://technhit.in/api/health`:
+2. Verify static assets & Interactive Labs return `200` with proper MIME types:
+   ```bash
+   curl -I https://technhit.in/labs/ac-circuits-resonance/css/lab.css
+   curl -I https://technhit.in/labs/ac-circuits-resonance/js/app.js
+   curl -I https://technhit.in/labs/ac-circuits-resonance/assets/logo.png
+   curl -I https://technhit.in/scalability_16x9_preview.png
+   ```
+3. Visit `https://technhit.in/api/health`:
    - Returns JSON: `{"status":"healthy","service":"technhit-portal","cluster":"ONLINE",...}`.
-3. Visit `https://technhit.in/admin`:
+4. Visit `https://technhit.in/admin`:
    - Admin Studio login screen.
 
 ---
